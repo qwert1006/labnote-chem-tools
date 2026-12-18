@@ -387,6 +387,98 @@
   }
 
   /* 表示用: 有効数字 n 桁 */
+  /* ---------- pH・緩衝液（簡易版、25 ℃、Kw ＝ 1.0×10⁻¹⁴） ----------
+   * 強酸・強塩基: 水の電離も考えた電荷収支 [H⁺] − Kw/[H⁺] ＝ C（強酸）を解く。
+   * 弱酸: HA ⇌ H⁺ ＋ A⁻ の平衡と電荷収支から、[H⁺] の三次方程式
+   *   [H⁺]³ ＋ Ka[H⁺]² − (Ka·C ＋ Kw)[H⁺] − Ka·Kw ＝ 0 を二分法で解く。
+   * 緩衝液: Henderson-Hasselbalch 式 pH ＝ pKa ＋ log₁₀([A⁻]/[HA])（活量係数・水の電離は無視）。
+   */
+  var KW = 1.0e-14;
+  function posNum(x, name) {
+    var v = num(x, name);
+    if (!(v > 0)) throw new Error(name + "は 0 より大きい値にしてください。");
+    return v;
+  }
+  function strongPH(C, kind) {
+    var label = kind === "base" ? "強塩基の濃度" : "強酸の濃度";
+    var c = posNum(C, label);
+    if (c > 10) throw new Error(label + "は 10 mol/L 以下で入力してください。");
+    var x = (c + Math.sqrt(c * c + 4 * KW)) / 2;          // 強酸なら [H⁺]、強塩基なら [OH⁻]
+    var H = kind === "base" ? KW / x : x;
+    var OH = kind === "base" ? x : KW / x;
+    var simple = kind === "base" ? 14 + Math.log10(c) : -Math.log10(c);
+    var pH = -Math.log10(H);
+    var warn = [];
+    if (Math.abs(pH - simple) >= 0.01) warn.push("濃度が薄いため、水の電離を無視した簡単な計算（pH ＝ " + simple.toFixed(2) + "）とは差が出ます。この結果は水の電離を考えた値です。");
+    if (c > 1) warn.push("濃度が 1 mol/L を超えると、イオン同士の相互作用（活量）の影響が大きくなり、計算値と実測値がずれます。");
+    return { kind: kind === "base" ? "base" : "acid", C: c, H: H, OH: OH, pH: pH, pOH: -Math.log10(OH), simple: simple, warn: warn };
+  }
+  function kaFrom(pKa) { return Math.pow(10, -pKa); }
+  function weakAcidPH(C, pKa) {
+    var c = posNum(C, "弱酸の濃度");
+    var p = num(pKa, "pKa");
+    if (p < -2 || p > 14) throw new Error("pKa は −2〜14 の範囲で入力してください。");
+    if (c > 10) throw new Error("弱酸の濃度は 10 mol/L 以下で入力してください。");
+    var Ka = kaFrom(p);
+    function f(H) { return H * H * H + Ka * H * H - (Ka * c + KW) * H - Ka * KW; }
+    var lo = 0, hi = c + Math.sqrt(KW) + 1e-7;
+    for (var i = 0; i < 300; i++) { var mid = (lo + hi) / 2; if (f(mid) > 0) hi = mid; else lo = mid; }
+    var H = (lo + hi) / 2;
+    var quad = (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * c)) / 2;   // 水の電離を無視、HA の減少を考える
+    var approx = Math.sqrt(Ka * c);                          // さらに HA の減少も無視
+    var diss = (H - KW / H) / c;                              // 電離度 ＝ [A⁻]/C
+    var pH = -Math.log10(H);
+    var warn = [];
+    if (Math.abs(pH + Math.log10(approx)) >= 0.05) warn.push("近似式 [H⁺] ≈ √(Ka·C) の値（pH ＝ " + (-Math.log10(approx)).toFixed(2) + "）とは差があります。酸が弱い・濃度が薄い・pKa が小さい場合は、近似が成り立ちにくくなります。");
+    if (p < 0) warn.push("pKa が 0 より小さい酸はかなり強い酸で、実際にはほぼ完全に電離していると考えられます。");
+    return { C: c, pKa: p, Ka: Ka, H: H, pH: pH, pOH: 14 - pH, quad: quad, pHquad: -Math.log10(quad), approx: approx, pHapprox: -Math.log10(approx), diss: diss, warn: warn };
+  }
+  function hhPH(pKa, ha, a) {
+    var p = num(pKa, "pKa");
+    if (p < -2 || p > 16) throw new Error("pKa は −2〜16 の範囲で入力してください。");
+    var x = posNum(ha, "弱酸 HA の量"), y = posNum(a, "共役塩基 A⁻ の量");
+    var ratio = y / x;
+    var pH = p + Math.log10(ratio);
+    var warn = [];
+    if (pH < p - 1 || pH > p + 1) warn.push("pH が pKa ± 1 の範囲の外です。緩衝作用が弱い領域で、Henderson-Hasselbalch 式の値と実際の pH がずれやすくなります。");
+    if (pH < 0 || pH > 14) warn.push("計算上の pH が 0〜14 の範囲の外です。入力した pKa や比を確かめてください。");
+    return { pKa: p, ha: x, a: y, ratio: ratio, pH: pH, warn: warn };
+  }
+  function hhFromMix(pKa, cHA, vHA, cA, vA) {
+    var cha = posNum(cHA, "HA 溶液の濃度"), vha = posNum(vHA, "HA 溶液の体積");
+    var ca = posNum(cA, "A⁻ 溶液の濃度"), va = posNum(vA, "A⁻ 溶液の体積");
+    var nHA = cha * vha, nA = ca * va;
+    var r = hhPH(pKa, nHA, nA);
+    r.cHA = cha; r.vHA = vha; r.cA = ca; r.vA = va; r.nHA = nHA; r.nA = nA; r.vTotal = vha + va;
+    r.cHAmix = nHA / (vha + va); r.cAmix = nA / (vha + va);
+    if (r.cHAmix + r.cAmix < 1e-3) r.warn.push("混合後の濃度が 1 mmol/L より薄いため、水の電離の影響で Henderson-Hasselbalch 式の値からずれやすくなります。");
+    return r;
+  }
+  function hhRatio(pKa, pH, total, vol) {
+    var p = num(pKa, "pKa");
+    if (p < -2 || p > 16) throw new Error("pKa は −2〜16 の範囲で入力してください。");
+    var t = num(pH, "目標の pH");
+    if (t < -2 || t > 16) throw new Error("目標の pH は −2〜16 の範囲で入力してください。");
+    var ratio = Math.pow(10, t - p);
+    var warn = [];
+    if (Math.abs(t - p) > 1) warn.push("目標の pH が pKa から 1 以上離れています。この領域では緩衝作用が弱く、比のわずかな違いで pH が大きく変わります。pKa が目標 pH に近い弱酸を選ぶのがおすすめです。");
+    var out = { pKa: p, pH: t, ratio: ratio, fracA: ratio / (1 + ratio), fracHA: 1 / (1 + ratio), warn: warn };
+    var hasT = !(total === undefined || total === null || String(total).trim() === "");
+    if (hasT) {
+      var ct = posNum(total, "全濃度（[HA] ＋ [A⁻]）");
+      out.total = ct;
+      out.cA = ct * ratio / (1 + ratio);
+      out.cHA = ct / (1 + ratio);
+      var hasV = !(vol === undefined || vol === null || String(vol).trim() === "");
+      if (hasV) {
+        var V = posNum(vol, "作る体積");
+        out.vol = V;
+        out.nA = out.cA * V / 1000;   // mol（V は mL）
+        out.nHA = out.cHA * V / 1000;
+      }
+    }
+    return out;
+  }
   function fmtSig(x, n) {
     if (x == null || !isFinite(x)) return "—";
     if (x === 0) return "0";
@@ -401,5 +493,6 @@
   return { toHalf: toHalf, parseDec: parseDec, roundSig: roundSig, roundDec: roundDec, calcSig: calcSig,
     molarityFromMass: molarityFromMass, massForMolarity: massForMolarity, molarityFromWeightPercent: molarityFromWeightPercent, dilution: dilution,
     parsePairs: parsePairs, linreg: linreg, fmtSig: fmtSig, fmtNum: fmtNum,
-    errorProp: errorProp, parseList: parseList, basicStats: basicStats, dixonQ: dixonQ, grubbsTest: grubbsTest, QTAB: QTAB, GTAB: GTAB };
+    errorProp: errorProp, parseList: parseList, basicStats: basicStats, dixonQ: dixonQ, grubbsTest: grubbsTest, QTAB: QTAB, GTAB: GTAB,
+    strongPH: strongPH, weakAcidPH: weakAcidPH, hhPH: hhPH, hhFromMix: hhFromMix, hhRatio: hhRatio, KW: KW };
 });
