@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有効数字の丸め・四則演算（無料）｜ラボノート 化学実験の無料計算ツール</title>
+<meta name="description" content="有効数字の桁数を数え、四捨五入で丸める無料ツール。足し算・引き算、掛け算・割り算の有効数字の処理、数え方のルール、よくある間違いも解説します。">
+<meta name="author" content="ラボノート">
+<meta property="og:type" content="website">
+<meta property="og:title" content="有効数字の丸め・四則演算（無料）｜ラボノート 化学実験の無料計算ツール">
+<meta property="og:description" content="有効数字の桁数を数え、四捨五入で丸める無料ツール。足し算・引き算、掛け算・割り算の有効数字の処理、数え方のルール、よくある間違いも解説します。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="ラボノート 化学実験の無料計算ツール">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://qwert1006.github.io/labnote-chem-tools/tools/sigfig.html">
+<meta property="og:url" content="https://qwert1006.github.io/labnote-chem-tools/tools/sigfig.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">ラボノート<small>化学実験の無料計算ツール</small></a>
+  <nav class="site" aria-label="メインメニュー">
+      <a href="../index.html">トップ</a>
+      <a href="../tools/sigfig.html" aria-current="page">有効数字</a>
+      <a href="../tools/molarity.html">モル濃度・希釈</a>
+      <a href="../tools/regression.html">簡易検量線</a>
+      <a href="../tools/error-propagation.html">誤差伝播</a>
+      <a href="../tools/outlier.html">外れ値検定</a>
+      <a href="../about.html">このサイトについて</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+<p class="crumbs"><a href="../index.html">トップ</a> ＞ 有効数字の丸め・四則演算</p>
+<h1>有効数字の丸め・四則演算</h1>
+<p class="lead">数値の有効数字の桁数を数え、指定した桁数（または小数点以下の桁数）で四捨五入します。四則演算の結果を有効数字のルールで丸めることもできます。全角数字も入力できます。</p>
+
+<section class="card">
+  <h2 style="margin-top:.2em">① 有効数字を数える・丸める</h2>
+  <div class="row">
+    <div><label for="sf_x">数値</label><input type="text" id="sf_x" inputmode="decimal" value="0.001230" autocomplete="off"></div>
+    <div><label for="sf_mode">丸め方</label><select id="sf_mode"><option value="sig">有効数字の桁数で丸める</option><option value="dec">小数点以下の桁数で丸める</option></select></div>
+    <div><label for="sf_n" id="sf_n_label">有効数字（桁）</label><input type="text" id="sf_n" inputmode="numeric" value="2" autocomplete="off"></div>
+  </div>
+  <p><button class="btn" id="sf_go" type="button">計算する</button> <button class="btn sub" id="sf_sample" type="button">例を入れる</button></p>
+  <div id="sf_err" class="msg err" hidden></div>
+  <div id="sf_out" class="result" hidden>
+    <div>有効数字の桁数：<strong id="sf_count"></strong></div>
+    <div class="note" id="sf_count_note"></div>
+    <div style="margin-top:.4em">丸めた結果</div>
+    <div class="big" id="sf_res"></div>
+    <div class="note" id="sf_res_note"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:.2em">② 四則演算と有効数字</h2>
+  <div class="row">
+    <div><label for="op_a">数値 A</label><input type="text" id="op_a" inputmode="decimal" value="12.11" autocomplete="off"></div>
+    <div><label for="op_o">演算</label><select id="op_o"><option value="+">＋（足し算）</option><option value="-">−（引き算）</option><option value="x" selected>×（掛け算）</option><option value="/">÷（割り算）</option></select></div>
+    <div><label for="op_b">数値 B</label><input type="text" id="op_b" inputmode="decimal" value="0.010" autocomplete="off"></div>
+  </div>
+  <p><button class="btn" id="op_go" type="button">計算する</button></p>
+  <div id="op_err" class="msg err" hidden></div>
+  <div id="op_out" class="result" hidden>
+    <dl><dt>丸める前の値</dt><dd id="op_exact"></dd><dt>A の有効数字</dt><dd id="op_sa"></dd><dt>B の有効数字</dt><dd id="op_sb"></dd></dl>
+    <div>有効数字を考えた答え</div>
+    <div class="big" id="op_res"></div>
+    <div class="note" id="op_rule"></div>
+  </div>
+  <div id="op_warn" class="msg warn" hidden></div>
+</section>
+
+<h2>使い方</h2>
+<ol>
+  <li>①では数値と桁数を入れて「計算する」を押します。「小数点以下の桁数で丸める」を選ぶと、−1 で十の位、−2 で百の位に丸めます。</li>
+  <li>②では2つの数値と演算を選びます。測定値を入力したときの書き方（末尾の 0 や小数点）が、そのまま有効数字の判定に使われます。</li>
+</ol>
+
+<h2>有効数字の数え方</h2>
+<div class="scroll"><table>
+<tr><th>ルール</th><th>例</th><th>有効数字</th></tr>
+<tr><td>0 以外の数字はすべて有効</td><td>123</td><td>3桁</td></tr>
+<tr><td>0 以外の数字にはさまれた 0 は有効</td><td>1002</td><td>4桁</td></tr>
+<tr><td>小数の先頭に並ぶ 0 は数えない</td><td>0.00120</td><td>3桁</td></tr>
+<tr><td>小数点以下の末尾の 0 は有効</td><td>2.50、10.0</td><td>3桁</td></tr>
+<tr><td>小数点のない整数の末尾の 0 は、有効かどうか決まらない</td><td>1200</td><td>2〜4桁（指数表記で示す）</td></tr>
+<tr><td>指数表記では、仮数部の数字を数える</td><td>1.20×10³</td><td>3桁</td></tr>
+</table></div>
+
+<h2>計算式（ルール）</h2>
+<ul>
+  <li><strong>四捨五入</strong>：残す桁のすぐ下の桁が 5 以上なら切り上げます（ちょうど 5 のときも切り上げ）。このツールは入力された数字をそのまま十進数として扱うので、2.675 を小数点以下2桁にすると 2.68 になります。</li>
+  <li><strong>足し算・引き算</strong>：小数点以下の桁数が最も少ない値に合わせて、答えの小数点以下の桁数を決めます。例：12.11 ＋ 0.3 ＝ 12.4</li>
+  <li><strong>掛け算・割り算</strong>：有効数字の桁数が最も少ない値に合わせて、答えの有効数字の桁数を決めます。例：12.11 × 0.010 ＝ 0.12</li>
+</ul>
+
+<h2>よくある間違い</h2>
+<ul>
+  <li>途中の計算で早めに丸めてしまい、最後の答えがずれる。丸めるのは最後に1回だけにします。</li>
+  <li>0.0050 の先頭の 0 を有効数字に数えてしまう。先頭の 0 は小数点の位置を示すだけです。</li>
+  <li>足し算でも「有効数字の桁数」で答えを決めてしまう。足し算・引き算では小数点以下の桁数で考えます。</li>
+  <li>電卓に表示された桁をすべて書いてしまう。測定値の精度以上の桁は意味がありません。</li>
+</ul>
+<p class="note">授業や実験書で独自のルール（偶数丸めなど）が示されている場合は、そちらに従ってください。</p>
+
+<section class="card booth">
+  <h2 style="margin-top:.2em">不確かさを含めて丸めたいときは</h2>
+  <p>レポートでは、平均値 ± 標準偏差や不確かさの桁に合わせて結果を丸めることがよくあります。こうした処理や外れ値の検定には、<a href="https://booth.pm/ja/items/9367962" rel="noopener">誤差・統計レポートツール</a>（980円）や<a href="https://booth.pm/ja/items/9377808" rel="noopener">その無料体験版</a>が使えます。</p>
+</section>
+
+<section class="card booth" id="booth">
+  <h2 style="margin-top:.2em">レポート作成をもっと楽に：BOOTH の実験ツール</h2>
+  <p>このサイトの無料ツールは、計算の確認やすばやい見積もり向けの簡易版です。レポート用のグラフ・表の作成、不確かさの計算、印刷用シートなどが必要なときは、ブラウザだけで動く BOOTH のツール（作成：ラボノート）もご覧ください。</p>
+  <ul>
+    <li><a href="https://booth.pm/ja/items/9367184" rel="noopener">検量線レポートツール</a>（980円）：回帰の標準誤差・信頼帯、未知試料の濃度と不確かさ、グラフPNG</li>
+    <li><a href="https://booth.pm/ja/items/9367962" rel="noopener">誤差・統計レポートツール</a>（980円）：誤差伝播、Q検定・Grubbs検定、2群の比較など</li>
+    <li><a href="https://booth.pm/ja/items/9390232" rel="noopener">滴定曲線ツール</a>（980円）：微分曲線による当量点の検出、pKa の推定</li>
+    <li><a href="https://booth.pm/ja/items/9401275" rel="noopener">試薬調製・希釈計算ツール</a>（980円）：試薬プリセット、段階希釈、A4 調製シート</li>
+    <li><a href="https://booth.pm/ja/items/9401296" rel="noopener">実験レポート3点セット</a>（1,480円）：検量線＋誤差・統計＋滴定曲線</li>
+    <li>無料体験版：<a href="https://booth.pm/ja/items/9377781" rel="noopener">検量線ツール 体験版</a> ／ <a href="https://booth.pm/ja/items/9377808" rel="noopener">誤差・統計ツール 体験版</a></li>
+  </ul>
+  <p class="note">リンク先は BOOTH（外部サイト）です。価格は 2026年12月時点のものです。</p>
+</section>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../index.html">トップ</a><a href="../about.html">このサイトについて</a><a href="../privacy.html">プライバシーポリシー</a><a href="https://yururururururi.booth.pm/" rel="noopener">BOOTHショップ</a>
+  <p>© ラボノート ｜ 計算結果は目安です。授業・実験書の指示を優先してください。</p>
+</div></footer>
+<script src="../assets/calc.js"></script>
+<script>
+(function(){
+  var C = LabCalc;
+  function $(id){ return document.getElementById(id); }
+  function show(el, on){ el.hidden = !on; }
+  function sigText(d){
+    if (d.zero) return "0 は有効数字を決められません";
+    if (d.ambiguous) return d.sig + "桁（末尾の 0 の扱いによって " + d.sig + "〜" + (d.sig + (d.digits.length - d.digits.replace(/0+$/, "").length)) + "桁）";
+    return d.sig + "桁";
+  }
+  var samples = [["0.001230","2"],["1234.5","3"],["2.675","2"],["9.99","2"],["1200","2"]]; var si = 0;
+  function run1(){
+    var err = $("sf_err"); show(err,false); 
+    try {
+      var d = C.parseDec($("sf_x").value);
+      var n = C.toHalf($("sf_n").value).trim();
+      if (!/^-?\d+$/.test(n)) throw new Error("桁数は整数で入力してください。");
+      $("sf_count").textContent = sigText(d);
+      $("sf_count_note").textContent = d.ambiguous ? "小数点のない整数で末尾が 0 のときは、指数表記（例 1.2×10^3）で書くと有効数字がはっきりします。" : "";
+      if ($("sf_mode").value === "sig") {
+        var r = C.roundSig(d, Number(n));
+        $("sf_res").textContent = r.text;
+        var note = "指数表記：" + r.sci;
+        if (r.intTrailing) note += "　※ 小数点のない整数で末尾が 0 になるため、この書き方では有効数字が伝わりません。指数表記で書くのがおすすめです。";
+        $("sf_res_note").textContent = note;
+      } else {
+        var r2 = C.roundDec(d, Number(n));
+        $("sf_res").textContent = r2.text;
+        $("sf_res_note").textContent = "小数点以下 " + Number(n) + " 桁で四捨五入";
+      }
+      show($("sf_out"), true);
+    } catch(e) { err.textContent = e.message; show(err,true); show($("sf_out"), false); }
+  }
+  function run2(){
+    var err = $("op_err"); show(err,false); show($("op_warn"), false);
+    try {
+      var r = C.calcSig($("op_a").value, $("op_o").value, $("op_b").value);
+      $("op_exact").textContent = String(Number(r.exact.toPrecision(12)));
+      $("op_sa").textContent = sigText(r.a) + "（小数点以下 " + r.a.scale + " 桁）";
+      $("op_sb").textContent = sigText(r.b) + "（小数点以下 " + r.b.scale + " 桁）";
+      $("op_res").textContent = r.text + (r.sci && r.sci !== r.text ? "（" + r.sci + "）" : "");
+      $("op_rule").textContent = r.rule;
+      if (r.ambiguous) { $("op_warn").textContent = "小数点のない整数で末尾が 0 の値が含まれています。その値の有効数字は書き方からは決まらないため、結果の桁数も目安として見てください。"; show($("op_warn"), true); }
+      show($("op_out"), true);
+    } catch(e) { err.textContent = e.message; show(err,true); show($("op_out"), false); }
+  }
+  $("sf_go").addEventListener("click", run1);
+  $("op_go").addEventListener("click", run2);
+  $("sf_mode").addEventListener("change", function(){ $("sf_n_label").textContent = this.value === "sig" ? "有効数字（桁）" : "小数点以下（桁）"; run1(); });
+  $("sf_sample").addEventListener("click", function(){ var s = samples[si++ % samples.length]; $("sf_x").value = s[0]; $("sf_n").value = s[1]; $("sf_mode").value = "sig"; $("sf_n_label").textContent = "有効数字（桁）"; run1(); });
+  ["sf_x","sf_n"].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if (e.key === "Enter") run1(); }); });
+  ["op_a","op_b"].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if (e.key === "Enter") run2(); }); });
+  run1(); run2();
+})();
+</script>
+</body>
+</html>

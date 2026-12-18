@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>モル濃度・希釈かんたん計算（無料）｜ラボノート 化学実験の無料計算ツール</title>
+<meta name="description" content="モル濃度の計算、必要な試薬の質量、C1V1＝C2V2 による希釈、質量パーセントと密度からのモル濃度を計算できる無料ツール。単位換算つきでスマホでも使えます。">
+<meta name="author" content="ラボノート">
+<meta property="og:type" content="website">
+<meta property="og:title" content="モル濃度・希釈かんたん計算（無料）｜ラボノート 化学実験の無料計算ツール">
+<meta property="og:description" content="モル濃度の計算、必要な試薬の質量、C1V1＝C2V2 による希釈、質量パーセントと密度からのモル濃度を計算できる無料ツール。単位換算つきでスマホでも使えます。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="ラボノート 化学実験の無料計算ツール">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://qwert1006.github.io/labnote-chem-tools/tools/molarity.html">
+<meta property="og:url" content="https://qwert1006.github.io/labnote-chem-tools/tools/molarity.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">ラボノート<small>化学実験の無料計算ツール</small></a>
+  <nav class="site" aria-label="メインメニュー">
+      <a href="../index.html">トップ</a>
+      <a href="../tools/sigfig.html">有効数字</a>
+      <a href="../tools/molarity.html" aria-current="page">モル濃度・希釈</a>
+      <a href="../tools/regression.html">簡易検量線</a>
+      <a href="../tools/error-propagation.html">誤差伝播</a>
+      <a href="../tools/outlier.html">外れ値検定</a>
+      <a href="../about.html">このサイトについて</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+<p class="crumbs"><a href="../index.html">トップ</a> ＞ モル濃度・希釈かんたん計算</p>
+<h1>モル濃度・希釈かんたん計算</h1>
+<p class="lead">溶液調製でよく使う3つの計算を、1ページでさっと確かめられます。全角数字も入力できます。</p>
+
+<section class="card">
+  <h2 style="margin-top:.2em">① 質量からモル濃度を求める</h2>
+  <p class="formula">c [mol/L] ＝ (m [g] ÷ M [g/mol]) ÷ V [L]</p>
+  <div class="row">
+    <div><label for="a_m">溶かした試薬の質量 m</label><div class="unit"><input type="text" id="a_m" inputmode="decimal" value="5.844"><select id="a_mu" aria-label="質量の単位"><option>g</option><option>mg</option></select></div></div>
+    <div><label for="a_M">分子量（式量）M [g/mol]</label><input type="text" id="a_M" inputmode="decimal" value="58.44"></div>
+    <div><label for="a_V">溶液の体積 V</label><div class="unit"><input type="text" id="a_V" inputmode="decimal" value="100">
+      <select id="a_Vu" aria-label="体積の単位"><option value="mL">mL</option><option value="L">L</option><option value="µL">µL</option></select></div></div>
+  </div>
+  <p><button class="btn" id="a_go" type="button">計算する</button></p>
+  <div id="a_err" class="msg err" hidden></div>
+  <div id="a_out" class="result" hidden><div>モル濃度</div><div class="big" id="a_res"></div><dl><dt>物質量</dt><dd id="a_mol"></dd></dl></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:.2em">② 必要な試薬の質量を求める</h2>
+  <p class="formula">m [g] ＝ c [mol/L] × V [L] × M [g/mol]</p>
+  <div class="row">
+    <div><label for="b_c">作りたい濃度 c</label><div class="unit"><input type="text" id="b_c" inputmode="decimal" value="0.1"><select id="b_cu" aria-label="濃度の単位"><option>mol/L</option><option>mmol/L</option></select></div></div>
+    <div><label for="b_V">作る溶液の体積 V</label><div class="unit"><input type="text" id="b_V" inputmode="decimal" value="250"><select id="b_Vu" aria-label="体積の単位"><option value="mL">mL</option><option value="L">L</option><option value="µL">µL</option></select></div></div>
+    <div><label for="b_M">分子量（式量）M [g/mol]</label><input type="text" id="b_M" inputmode="decimal" value="58.44"></div>
+  </div>
+  <p><button class="btn" id="b_go" type="button">計算する</button></p>
+  <div id="b_err" class="msg err" hidden></div>
+  <div id="b_out" class="result" hidden><div>必要な質量</div><div class="big" id="b_res"></div><dl><dt>物質量</dt><dd id="b_mol"></dd></dl><p class="note">純度 100% の無水物として計算しています。</p></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:.2em">③ 希釈の計算（C₁V₁ ＝ C₂V₂）</h2>
+  <p class="formula">C₁ × V₁ ＝ C₂ × V₂　　（1：薄める前の溶液、2：薄めた後の溶液）</p>
+  <fieldset style="border:none;padding:0;margin:0"><legend style="font-weight:600">求める値</legend>
+  <div class="radios">
+    <label><input type="radio" name="d_u" value="V1" checked> 採取する量 V₁</label>
+    <label><input type="radio" name="d_u" value="C1"> 元の濃度 C₁</label>
+    <label><input type="radio" name="d_u" value="V2"> 薄めた後の体積 V₂</label>
+    <label><input type="radio" name="d_u" value="C2"> 薄めた後の濃度 C₂</label>
+  </div></fieldset>
+  <div class="row">
+    <div><label for="d_C1">C₁</label><input type="text" id="d_C1" inputmode="decimal" value="1.0"></div>
+    <div><label for="d_V1">V₁</label><input type="text" id="d_V1" inputmode="decimal" value=""></div>
+    <div><label for="d_C2">C₂</label><input type="text" id="d_C2" inputmode="decimal" value="0.1"></div>
+    <div><label for="d_V2">V₂</label><input type="text" id="d_V2" inputmode="decimal" value="100"></div>
+  </div>
+  <p class="note">濃度は4つの欄で同じ単位（mol/L など）、体積も同じ単位（mL など）で入れてください。求める値の欄は空のままで構いません。</p>
+  <p><button class="btn" id="d_go" type="button">計算する</button></p>
+  <div id="d_err" class="msg err" hidden></div>
+  <div id="d_out" class="result" hidden><div id="d_label"></div><div class="big" id="d_res"></div><dl id="d_dl"><dt>加える溶媒の量（V₂ − V₁）</dt><dd id="d_solv"></dd></dl></div>
+  <div id="d_warn" class="msg warn" hidden></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:.2em">④ 市販の濃い試薬のモル濃度（おまけ）</h2>
+  <p class="formula">c [mol/L] ＝ 10 × w [質量%] × ρ [g/mL] ÷ M [g/mol]</p>
+  <div class="row">
+    <div><label for="e_w">質量パーセント w [%]</label><input type="text" id="e_w" inputmode="decimal" value="35.0"></div>
+    <div><label for="e_rho">密度 ρ [g/mL]</label><input type="text" id="e_rho" inputmode="decimal" value="1.18"></div>
+    <div><label for="e_M">分子量 M [g/mol]</label><input type="text" id="e_M" inputmode="decimal" value="36.46"></div>
+  </div>
+  <p><button class="btn" id="e_go" type="button">計算する</button></p>
+  <div id="e_err" class="msg err" hidden></div>
+  <div id="e_out" class="result" hidden><div>モル濃度</div><div class="big" id="e_res"></div></div>
+</section>
+
+<h2>使い方</h2>
+<ol>
+  <li>知りたい計算の欄に数値を入れ、「計算する」を押します。単位は横のメニューで選べます。</li>
+  <li>分子量は、化学式から自分で計算した値か、試薬瓶・実験書に書かれた値を入れてください。</li>
+  <li>③では、求める値を選んでから残りの3つを入れます。</li>
+</ol>
+<h2>よく使う分子量（目安）</h2>
+<div class="scroll"><table><tr><th>物質</th><th>化学式</th><th>分子量 [g/mol]</th></tr>
+<tr><td>塩化ナトリウム</td><td>NaCl</td><td>58.44</td></tr><tr><td>水酸化ナトリウム</td><td>NaOH</td><td>40.00</td></tr><tr><td>硫酸銅(II)五水和物</td><td>CuSO₄·5H₂O</td><td>249.69</td></tr><tr><td>グルコース</td><td>C₆H₁₂O₆</td><td>180.16</td></tr><tr><td>塩化水素</td><td>HCl</td><td>36.46</td></tr></table></div>
+<p class="note">分子量は標準原子量をもとにした概数です。水和物は結晶水を含めた式量を使います。</p>
+
+<h2>よくある間違い</h2>
+<ul>
+  <li>体積を mL のまま代入してしまう。式の V は L です（100 mL ＝ 0.1 L）。このツールは単位を選べば自動で換算します。</li>
+  <li>水和物の分子量に無水物の値を使ってしまう。</li>
+  <li>希釈で、採取量 V₁ をメスフラスコに入れたあと、溶媒を V₁ だけ加えてしまう。正しくは標線まで満たして V₂ にします。</li>
+  <li>濃度の単位（mol/L と mmol/L）や体積の単位を混ぜてしまう。</li>
+</ul>
+
+<section class="card booth">
+  <h2 style="margin-top:.2em">調製の手順や記録まで残したいときは</h2>
+  <p><a href="https://booth.pm/ja/items/9401275" rel="noopener">試薬調製・希釈計算ツール</a>（980円）では、試薬プリセット63種からの分子量入力、純度・水和物の補正、段階希釈（直列・並列）、印刷できる A4 調製シートに対応しています。</p>
+</section>
+
+<section class="card booth" id="booth">
+  <h2 style="margin-top:.2em">レポート作成をもっと楽に：BOOTH の実験ツール</h2>
+  <p>このサイトの無料ツールは、計算の確認やすばやい見積もり向けの簡易版です。レポート用のグラフ・表の作成、不確かさの計算、印刷用シートなどが必要なときは、ブラウザだけで動く BOOTH のツール（作成：ラボノート）もご覧ください。</p>
+  <ul>
+    <li><a href="https://booth.pm/ja/items/9367184" rel="noopener">検量線レポートツール</a>（980円）：回帰の標準誤差・信頼帯、未知試料の濃度と不確かさ、グラフPNG</li>
+    <li><a href="https://booth.pm/ja/items/9367962" rel="noopener">誤差・統計レポートツール</a>（980円）：誤差伝播、Q検定・Grubbs検定、2群の比較など</li>
+    <li><a href="https://booth.pm/ja/items/9390232" rel="noopener">滴定曲線ツール</a>（980円）：微分曲線による当量点の検出、pKa の推定</li>
+    <li><a href="https://booth.pm/ja/items/9401275" rel="noopener">試薬調製・希釈計算ツール</a>（980円）：試薬プリセット、段階希釈、A4 調製シート</li>
+    <li><a href="https://booth.pm/ja/items/9401296" rel="noopener">実験レポート3点セット</a>（1,480円）：検量線＋誤差・統計＋滴定曲線</li>
+    <li>無料体験版：<a href="https://booth.pm/ja/items/9377781" rel="noopener">検量線ツール 体験版</a> ／ <a href="https://booth.pm/ja/items/9377808" rel="noopener">誤差・統計ツール 体験版</a></li>
+  </ul>
+  <p class="note">リンク先は BOOTH（外部サイト）です。価格は 2026年12月時点のものです。</p>
+</section>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../index.html">トップ</a><a href="../about.html">このサイトについて</a><a href="../privacy.html">プライバシーポリシー</a><a href="https://yururururururi.booth.pm/" rel="noopener">BOOTHショップ</a>
+  <p>© ラボノート ｜ 計算結果は目安です。授業・実験書の指示を優先してください。</p>
+</div></footer>
+<script src="../assets/calc.js"></script>
+<script>
+(function(){
+  var C = LabCalc;
+  function $(id){ return document.getElementById(id); }
+  function show(el, on){ el.hidden = !on; }
+  function f(x, n){ return C.fmtSig(x, n || 4); }
+  function guard(errId, outId, fn, warnId){
+    var err = $(errId); show(err, false); if (warnId) show($(warnId), false);
+    try { fn(); } catch(e){ err.textContent = e.message; show(err, true); show($(outId), false); }
+  }
+  function num(id, name){ var s = C.toHalf($(id).value).trim(); if (s === "") throw new Error(name + "を入力してください。"); var v = Number(s); if (!isFinite(v)) throw new Error(name + "は数値で入力してください。"); return v; }
+  function runA(){ guard("a_err", "a_out", function(){
+    var r = C.molarityFromMass(num("a_m","質量"), $("a_mu").value, num("a_M","分子量"), num("a_V","体積"), $("a_Vu").value);
+    $("a_res").textContent = f(r.molarity) + " mol/L";
+    $("a_mol").textContent = f(r.mol) + " mol（" + f(r.mol*1000) + " mmol）";
+    show($("a_out"), true);
+  }); }
+  function runB(){ guard("b_err", "b_out", function(){
+    var r = C.massForMolarity(num("b_c","濃度"), $("b_cu").value, num("b_V","体積"), $("b_Vu").value, num("b_M","分子量"));
+    $("b_res").textContent = f(r.mass_g) + " g（" + f(r.mass_g*1000) + " mg）";
+    $("b_mol").textContent = f(r.mol) + " mol";
+    show($("b_out"), true);
+  }); }
+  var labels = { V1: "採取する量 V₁", C1: "元の濃度 C₁", V2: "薄めた後の体積 V₂", C2: "薄めた後の濃度 C₂" };
+  function unknown(){ return document.querySelector('input[name="d_u"]:checked').value; }
+  function syncD(){ ["C1","V1","C2","V2"].forEach(function(k){ var el = $("d_"+k); var u = k === unknown(); el.disabled = u; el.placeholder = u ? "（求める値）" : ""; }); }
+  function runD(){ guard("d_err", "d_out", function(){
+    var u = unknown(), vals = {};
+    ["C1","V1","C2","V2"].forEach(function(k){ if (k !== u) vals[k] = num("d_"+k, k.replace("1","₁").replace("2","₂")); });
+    var r = C.dilution(vals, u);
+    $("d_label").textContent = labels[u] + "（入力と同じ単位）";
+    $("d_res").textContent = f(r.value);
+    show($("d_dl"), u === "V1" || u === "V2");
+    if (u === "V1" || u === "V2") $("d_solv").textContent = f(r.solvent) + "（入力と同じ体積の単位）";
+    if (r.warn.length) { $("d_warn").textContent = r.warn.join(" "); show($("d_warn"), true); }
+    show($("d_out"), true);
+  }, "d_warn"); }
+  function runE(){ guard("e_err", "e_out", function(){
+    var r = C.molarityFromWeightPercent(num("e_w","質量パーセント"), num("e_rho","密度"), num("e_M","分子量"));
+    $("e_res").textContent = f(r.molarity) + " mol/L";
+    show($("e_out"), true);
+  }); }
+  $("a_go").addEventListener("click", runA); $("b_go").addEventListener("click", runB);
+  $("d_go").addEventListener("click", runD); $("e_go").addEventListener("click", runE);
+  document.querySelectorAll('input[name="d_u"]').forEach(function(el){ el.addEventListener("change", function(){ syncD(); show($("d_out"), false); show($("d_warn"), false); }); });
+  [["a_", runA, ["a_m","a_M","a_V"]],["b_", runB, ["b_c","b_V","b_M"]],["d_", runD, ["d_C1","d_V1","d_C2","d_V2"]],["e_", runE, ["e_w","e_rho","e_M"]]].forEach(function(g){
+    g[2].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if (e.key === "Enter") g[1](); }); });
+  });
+  syncD(); runA(); runB(); runD(); runE();
+})();
+</script>
+</body>
+</html>

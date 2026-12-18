@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>誤差伝播 簡易計算（無料）｜ラボノート 化学実験の無料計算ツール</title>
+<meta name="description" content="測定値の不確かさが計算結果に伝わる大きさ（誤差伝播）を計算する無料ツール。和・差、積・商、べき乗について絶対不確かさと相対不確かさを求め、計算式と計算例も解説します。">
+<meta name="author" content="ラボノート">
+<meta property="og:type" content="website">
+<meta property="og:title" content="誤差伝播 簡易計算（無料）｜ラボノート 化学実験の無料計算ツール">
+<meta property="og:description" content="測定値の不確かさが計算結果に伝わる大きさ（誤差伝播）を計算する無料ツール。和・差、積・商、べき乗について絶対不確かさと相対不確かさを求め、計算式と計算例も解説します。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="ラボノート 化学実験の無料計算ツール">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://qwert1006.github.io/labnote-chem-tools/tools/error-propagation.html">
+<meta property="og:url" content="https://qwert1006.github.io/labnote-chem-tools/tools/error-propagation.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">ラボノート<small>化学実験の無料計算ツール</small></a>
+  <nav class="site" aria-label="メインメニュー">
+      <a href="../index.html">トップ</a>
+      <a href="../tools/sigfig.html">有効数字</a>
+      <a href="../tools/molarity.html">モル濃度・希釈</a>
+      <a href="../tools/regression.html">簡易検量線</a>
+      <a href="../tools/error-propagation.html" aria-current="page">誤差伝播</a>
+      <a href="../tools/outlier.html">外れ値検定</a>
+      <a href="../about.html">このサイトについて</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+<p class="crumbs"><a href="../index.html">トップ</a> ＞ 誤差伝播 簡易計算</p>
+<h1>誤差伝播 簡易計算</h1>
+<p class="lead">測定値の不確かさが、計算結果にどれだけ伝わるか（誤差伝播・不確かさの伝播）を計算します。和・差、積・商、べき乗に対応し、絶対不確かさと相対不確かさの両方を表示します。</p>
+
+<section class="card">
+  <fieldset style="border:none;padding:0;margin:0"><legend style="font-weight:600">計算の種類</legend>
+  <div class="radios">
+    <label><input type="radio" name="ep_mode" value="sum" checked> 和・差（y ＝ a ± b ± …）</label>
+    <label><input type="radio" name="ep_mode" value="prod"> 積・商（y ＝ a × b ÷ …）</label>
+    <label><input type="radio" name="ep_mode" value="pow"> べき乗（y ＝ xⁿ）</label>
+  </div></fieldset>
+
+  <div id="ep_terms">
+    <div class="scroll"><table id="ep_tab">
+      <thead><tr><th>項</th><th>演算</th><th>値</th><th>不確かさ</th><th>不確かさの単位</th></tr></thead>
+      <tbody>
+        <tr data-i="1"><td>1</td><td>—</td><td><input type="text" id="ep_x1" inputmode="decimal" value="4.10" aria-label="1番目の値"></td><td><input type="text" id="ep_u1" inputmode="decimal" value="0.02" aria-label="1番目の不確かさ"></td><td><select id="ep_r1" aria-label="1番目の不確かさの単位"><option value="abs">絶対値（値と同じ単位）</option><option value="rel">相対（%）</option></select></td></tr>
+        <tr data-i="2"><td>2</td><td><select id="ep_o2" aria-label="2番目の演算" data-v="-"></select></td><td><input type="text" id="ep_x2" inputmode="decimal" value="4.02" aria-label="2番目の値"></td><td><input type="text" id="ep_u2" inputmode="decimal" value="0.02" aria-label="2番目の不確かさ"></td><td><select id="ep_r2" aria-label="2番目の不確かさの単位"><option value="abs">絶対値（値と同じ単位）</option><option value="rel">相対（%）</option></select></td></tr>
+        <tr data-i="3"><td>3</td><td><select id="ep_o3" aria-label="3番目の演算"></select></td><td><input type="text" id="ep_x3" inputmode="decimal" value="3.99" aria-label="3番目の値"></td><td><input type="text" id="ep_u3" inputmode="decimal" value="0.03" aria-label="3番目の不確かさ"></td><td><select id="ep_r3" aria-label="3番目の不確かさの単位"><option value="abs">絶対値（値と同じ単位）</option><option value="rel">相対（%）</option></select></td></tr>
+        <tr data-i="4"><td>4</td><td><select id="ep_o4" aria-label="4番目の演算"></select></td><td><input type="text" id="ep_x4" inputmode="decimal" value="" aria-label="4番目の値"></td><td><input type="text" id="ep_u4" inputmode="decimal" value="" aria-label="4番目の不確かさ"></td><td><select id="ep_r4" aria-label="4番目の不確かさの単位"><option value="abs">絶対値（値と同じ単位）</option><option value="rel">相対（%）</option></select></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" id="ep_terms_note">使わない行は、値と不確かさを空欄にしてください（後ろの行から空けます）。不確かさは 0 以上で入れます。</p>
+  </div>
+
+  <div id="ep_pow" hidden>
+    <div class="row">
+      <div><label for="ep_px">値 x</label><input type="text" id="ep_px" inputmode="decimal" value="2.50"></div>
+      <div><label for="ep_pu">x の不確かさ</label><div class="unit"><input type="text" id="ep_pu" inputmode="decimal" value="0.05"><select id="ep_pr" aria-label="不確かさの単位"><option value="abs">絶対値</option><option value="rel">%</option></select></div></div>
+      <div><label for="ep_pn">指数 n（小数・負の数も可）</label><input type="text" id="ep_pn" inputmode="decimal" value="2"></div>
+    </div>
+    <p class="note">平方根 √x は n ＝ 0.5、逆数 1/x は n ＝ −1 として計算できます。</p>
+  </div>
+
+  <p><button class="btn" id="ep_go" type="button">計算する</button> <button class="btn sub" id="ep_sample" type="button">例を入れる</button> <button class="btn sub" id="ep_clear" type="button">クリア</button></p>
+  <div id="ep_err" class="msg err" hidden></div>
+  <div id="ep_out" hidden>
+    <div class="result">
+      <div>計算結果</div>
+      <div class="big" id="ep_res"></div>
+      <dl>
+        <dt>計算式</dt><dd id="ep_expr"></dd>
+        <dt>結果 y</dt><dd id="ep_y"></dd>
+        <dt>絶対不確かさ u(y)</dt><dd id="ep_abs"></dd>
+        <dt>相対不確かさ u(y)/|y|</dt><dd id="ep_rel"></dd>
+      </dl>
+    </div>
+    <h3>各項の寄与</h3>
+    <div class="scroll"><table id="ep_contrib"><thead></thead><tbody></tbody></table></div>
+    <p class="note">「寄与の割合」は、合成した分散（不確かさの二乗の和）のうち、その項が占める割合です。大きい項ほど結果の不確かさに効いています。</p>
+  </div>
+  <div id="ep_warn" class="msg warn" hidden></div>
+</section>
+
+<h2>使い方</h2>
+<ol>
+  <li>計算の種類（和・差、積・商、べき乗）を選びます。</li>
+  <li>和・差、積・商では、各行に値と不確かさを入れ、2行目以降は演算（＋／−、×／÷）を選びます。不確かさを % で入れたいときは、単位を「相対（%）」にします。</li>
+  <li>「計算する」を押すと、結果 y ± u(y) と相対不確かさ、各項の寄与が表示されます。</li>
+</ol>
+
+<h2>計算式</h2>
+<p>それぞれの測定値が互いに独立（誤差に相関がない）と仮定したときの、標準的な誤差伝播の式です。</p>
+<div class="formula">
+和・差　y ＝ a ＋ b − c ＋ …　　　u(y) ＝ √{u(a)² ＋ u(b)² ＋ u(c)² ＋ …}<br>
+積・商　y ＝ a × b ÷ c × …　　　u(y)/|y| ＝ √{(u(a)/a)² ＋ (u(b)/b)² ＋ (u(c)/c)² ＋ …}<br>
+べき乗　y ＝ xⁿ　　　　　　　　u(y)/|y| ＝ |n| × u(x)/|x|<br>
+相対不確かさ（%）＝ u(y)/|y| × 100
+</div>
+<ul>
+  <li>和・差では絶対不確かさの二乗和、積・商・べき乗では相対不確かさの二乗和で合成します。</li>
+  <li>定数倍 y ＝ k × x（k は誤差のない定数）では、絶対不確かさも k 倍、相対不確かさは変わりません。</li>
+</ul>
+
+<h3>計算例</h3>
+<p>3回の測定値の差と和　y ＝ 4.10(±0.02) − 4.02(±0.02) ＋ 3.99(±0.03) を考えます。</p>
+<div class="formula">
+y ＝ 4.10 − 4.02 ＋ 3.99 ＝ 4.07<br>
+u(y) ＝ √(0.02² ＋ 0.02² ＋ 0.03²) ＝ √0.0017 ＝ 0.0412<br>
+相対不確かさ ＝ 0.0412 ÷ 4.07 × 100 ＝ 1.01%
+</div>
+<p>したがって y ＝ 4.07 ± 0.04 と書けます（不確かさは通常 1〜2 桁に丸めます）。</p>
+<p>積・商の例として、y ＝ 1.76(±0.03) × 1.89(±0.02) ÷ 0.59(±0.02) では、y ＝ 5.638、相対不確かさ ＝ √{(0.03/1.76)² ＋ (0.02/1.89)² ＋ (0.02/0.59)²} ＝ 3.94%、絶対不確かさ ＝ 5.638 × 0.0394 ＝ 0.222 です。</p>
+
+<h2>よくある間違い</h2>
+<ul>
+  <li>和・差で相対不確かさを足してしまう。和・差では絶対不確かさで合成します。</li>
+  <li>不確かさを二乗和平方根ではなく、単純に足し合わせてしまう。単純な和は「最悪の場合」の見積もりで、独立な誤差では大きく見積もりすぎになります。</li>
+  <li>同じ測定値を2回使う式（例：y ＝ x − x、y ＝ x × x を積として扱う）に、この式をそのまま使う。相関があるので正しくありません。y ＝ x × x はべき乗（n ＝ 2）で計算します。</li>
+  <li>標準偏差と、目盛の最小単位などから見積もった不確かさを混ぜてしまう。入れる不確かさは同じ種類（標準不確かさなど）にそろえます。</li>
+</ul>
+<p class="note">授業や実験書で、最大誤差（絶対値の和）による見積もりが指定されている場合は、そちらに従ってください。</p>
+
+<section class="card booth">
+  <h2 style="margin-top:.2em">任意の式で誤差伝播を計算したいときは</h2>
+  <p><a href="https://booth.pm/ja/items/9367962" rel="noopener">誤差・統計レポートツール</a>（980円）では、自分で書いた計算式（対数・指数・三角関数など）の誤差伝播、繰り返し測定の平均と標準偏差、外れ値の判定、2群の比較に対応しています。<a href="https://booth.pm/ja/items/9377808" rel="noopener">無料体験版</a>もあります。</p>
+</section>
+
+<section class="card booth" id="booth">
+  <h2 style="margin-top:.2em">レポート作成をもっと楽に：BOOTH の実験ツール</h2>
+  <p>このサイトの無料ツールは、計算の確認やすばやい見積もり向けの簡易版です。レポート用のグラフ・表の作成、不確かさの計算、印刷用シートなどが必要なときは、ブラウザだけで動く BOOTH のツール（作成：ラボノート）もご覧ください。</p>
+  <ul>
+    <li><a href="https://booth.pm/ja/items/9367184" rel="noopener">検量線レポートツール</a>（980円）：回帰の標準誤差・信頼帯、未知試料の濃度と不確かさ、グラフPNG</li>
+    <li><a href="https://booth.pm/ja/items/9367962" rel="noopener">誤差・統計レポートツール</a>（980円）：誤差伝播、Q検定・Grubbs検定、2群の比較など</li>
+    <li><a href="https://booth.pm/ja/items/9390232" rel="noopener">滴定曲線ツール</a>（980円）：微分曲線による当量点の検出、pKa の推定</li>
+    <li><a href="https://booth.pm/ja/items/9401275" rel="noopener">試薬調製・希釈計算ツール</a>（980円）：試薬プリセット、段階希釈、A4 調製シート</li>
+    <li><a href="https://booth.pm/ja/items/9401296" rel="noopener">実験レポート3点セット</a>（1,480円）：検量線＋誤差・統計＋滴定曲線</li>
+    <li>無料体験版：<a href="https://booth.pm/ja/items/9377781" rel="noopener">検量線ツール 体験版</a> ／ <a href="https://booth.pm/ja/items/9377808" rel="noopener">誤差・統計ツール 体験版</a></li>
+  </ul>
+  <p class="note">リンク先は BOOTH（外部サイト）です。価格は 2026年12月時点のものです。</p>
+</section>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../index.html">トップ</a><a href="../about.html">このサイトについて</a><a href="../privacy.html">プライバシーポリシー</a><a href="https://yururururururi.booth.pm/" rel="noopener">BOOTHショップ</a>
+  <p>© ラボノート ｜ 計算結果は目安です。授業・実験書の指示を優先してください。</p>
+</div></footer>
+<script src="../assets/calc.js"></script>
+<script>
+(function(){
+  var C = LabCalc;
+  function $(id){ return document.getElementById(id); }
+  function show(el, on){ el.hidden = !on; }
+  function mode(){ var r = document.querySelector('input[name="ep_mode"]:checked'); return r ? r.value : "sum"; }
+  function minus(s){ return String(s).replace(/^-/, "−"); }
+  function fmt(x, n){ return minus(C.fmtSig(x, n || 4)); }
+  function fmtIn(x){ return minus(String(Number(x.toPrecision(6)))); }
+  function pct(x){ return isFinite(x) ? fmt(x, 3) + "%" : "—"; }
+  var OPS = { sum: [["+", "＋"], ["-", "−"]], prod: [["*", "×"], ["/", "÷"]] };
+  function fillOps(){
+    var m = mode(); var list = OPS[m] || OPS.sum;
+    for (var i = 2; i <= 4; i++) {
+      var sel = $("ep_o" + i), cur = sel.getAttribute("data-v") || list[0][0];
+      sel.innerHTML = list.map(function(o){ return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join("");
+      if (list.some(function(o){ return o[0] === cur; })) sel.value = cur;
+    }
+    show($("ep_terms"), m !== "pow"); show($("ep_pow"), m === "pow");
+  }
+  for (var k = 2; k <= 4; k++) (function(i){ $("ep_o" + i).addEventListener("change", function(){ this.setAttribute("data-v", this.value); }); })(k);
+  function opSym(m, op){ return m === "sum" ? (op === "-" ? " − " : " ＋ ") : (op === "/" ? " ÷ " : " × "); }
+  function run(){
+    var err = $("ep_err"); show(err, false); show($("ep_warn"), false);
+    try {
+      var m = mode(), r, expr;
+      if (m === "pow") {
+        r = C.errorProp("pow", [{ x: $("ep_px").value, u: $("ep_pu").value, rel: $("ep_pr").value === "rel" }], { n: $("ep_pn").value });
+        expr = "y ＝ (" + fmtIn(r.rows[0].x) + ")^" + minus($("ep_pn").value.trim());
+      } else {
+        var terms = [], started = false, parts = [];
+        for (var i = 1; i <= 4; i++) {
+          var xv = $("ep_x" + i).value.trim(), uv = $("ep_u" + i).value.trim();
+          if (xv === "" && uv === "") { started = true; continue; }
+          if (started) throw new Error("途中の行が空いています。使う行は上から詰めて入力してください。");
+          var op = i === 1 ? "" : $("ep_o" + i).value;
+          terms.push({ x: xv, u: uv, rel: $("ep_r" + i).value === "rel", op: op });
+        }
+        r = C.errorProp(m, terms);
+        expr = "y ＝ " + r.rows.map(function(row, j){ return (j ? opSym(m, terms[j].op) : "") + fmtIn(row.x); }).join("");
+      }
+      $("ep_expr").textContent = expr;
+      $("ep_y").textContent = fmtIn(r.y);
+      $("ep_abs").textContent = fmt(r.abs);
+      $("ep_rel").textContent = isFinite(r.rel) ? pct(r.relPct) : "—";
+      $("ep_res").textContent = fmtIn(r.y) + " ± " + fmt(r.abs) + (isFinite(r.rel) ? "（相対 " + pct(r.relPct) + "）" : "");
+      var th = $("ep_contrib").tHead || $("ep_contrib").createTHead();
+      var tb = $("ep_contrib").tBodies[0];
+      if (m === "sum") {
+        th.innerHTML = "<tr><th>項</th><th>値</th><th>不確かさ u</th><th>寄与の割合</th></tr>";
+        tb.innerHTML = r.rows.map(function(row, j){ return "<tr><td>" + (j + 1) + (row.op ? "（" + row.op + "）" : "") + "</td><td>" + fmtIn(row.x) + "</td><td>" + fmt(row.u) + "</td><td>" + row.share.toFixed(1) + "%</td></tr>"; }).join("");
+      } else {
+        th.innerHTML = "<tr><th>項</th><th>値</th><th>不確かさ u</th><th>相対不確かさ</th><th>寄与の割合</th></tr>";
+        tb.innerHTML = r.rows.map(function(row, j){ return "<tr><td>" + (j + 1) + (row.op ? "（" + row.op + "）" : "") + "</td><td>" + fmtIn(row.x) + "</td><td>" + fmt(row.u) + "</td><td>" + pct(row.rel) + "</td><td>" + row.share.toFixed(1) + "%</td></tr>"; }).join("");
+      }
+      if (r.warn.length) { $("ep_warn").textContent = r.warn.join(" "); show($("ep_warn"), true); }
+      show($("ep_out"), true);
+    } catch(e) { err.textContent = e.message; show(err, true); show($("ep_out"), false); }
+  }
+  var samples = {
+    sum: [["4.10","0.02","+"],["4.02","0.02","-"],["3.99","0.03","+"],["",""]],
+    prod: [["1.76","0.03","*"],["1.89","0.02","*"],["0.59","0.02","/"],["",""]],
+    pow: null
+  };
+  function setMode(m){ document.querySelector('input[name="ep_mode"][value="' + m + '"]').checked = true; fillOps(); }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="ep_mode"]'), function(r){ r.addEventListener("change", function(){ fillOps(); run(); }); });
+  $("ep_go").addEventListener("click", run);
+  $("ep_sample").addEventListener("click", function(){
+    var m = mode();
+    if (m === "pow") { $("ep_px").value = "2.50"; $("ep_pu").value = "0.05"; $("ep_pr").value = "abs"; $("ep_pn").value = "2"; }
+    else samples[m].forEach(function(s, j){ var i = j + 1; $("ep_x" + i).value = s[0]; $("ep_u" + i).value = s[1]; $("ep_r" + i).value = "abs"; if (i > 1 && s[2]) { $("ep_o" + i).value = s[2]; $("ep_o" + i).setAttribute("data-v", s[2]); } });
+    run();
+  });
+  $("ep_clear").addEventListener("click", function(){
+    for (var i = 1; i <= 4; i++) { $("ep_x" + i).value = ""; $("ep_u" + i).value = ""; $("ep_r" + i).value = "abs"; }
+    $("ep_px").value = ""; $("ep_pu").value = ""; $("ep_pn").value = "";
+    show($("ep_out"), false); show($("ep_err"), false); show($("ep_warn"), false);
+  });
+  $("ep_terms").addEventListener("keydown", function(e){ if (e.key === "Enter") run(); });
+  $("ep_pow").addEventListener("keydown", function(e){ if (e.key === "Enter") run(); });
+  fillOps(); run();
+})();
+</script>
+</body>
+</html>

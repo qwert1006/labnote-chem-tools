@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>簡易検量線（直線回帰）無料計算｜ラボノート 化学実験の無料計算ツール</title>
+<meta name="description" content="濃度と吸光度などのデータを貼り付けるだけで、最小二乗法による回帰直線 y＝ax＋b、相関係数 r、決定係数 R²、グラフ、残差を表示する無料の簡易検量線ツール。">
+<meta name="author" content="ラボノート">
+<meta property="og:type" content="website">
+<meta property="og:title" content="簡易検量線（直線回帰）無料計算｜ラボノート 化学実験の無料計算ツール">
+<meta property="og:description" content="濃度と吸光度などのデータを貼り付けるだけで、最小二乗法による回帰直線 y＝ax＋b、相関係数 r、決定係数 R²、グラフ、残差を表示する無料の簡易検量線ツール。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="ラボノート 化学実験の無料計算ツール">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://qwert1006.github.io/labnote-chem-tools/tools/regression.html">
+<meta property="og:url" content="https://qwert1006.github.io/labnote-chem-tools/tools/regression.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">ラボノート<small>化学実験の無料計算ツール</small></a>
+  <nav class="site" aria-label="メインメニュー">
+      <a href="../index.html">トップ</a>
+      <a href="../tools/sigfig.html">有効数字</a>
+      <a href="../tools/molarity.html">モル濃度・希釈</a>
+      <a href="../tools/regression.html" aria-current="page">簡易検量線</a>
+      <a href="../tools/error-propagation.html">誤差伝播</a>
+      <a href="../tools/outlier.html">外れ値検定</a>
+      <a href="../about.html">このサイトについて</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+<p class="crumbs"><a href="../index.html">トップ</a> ＞ 簡易検量線（直線回帰）</p>
+<h1>簡易検量線（直線回帰）</h1>
+<p class="lead">濃度（x）と吸光度などの測定値（y）を貼り付けると、最小二乗法で回帰直線 y ＝ ax ＋ b、相関係数 r、決定係数 R² を求め、グラフを表示します。最大 10 点まで扱えます。</p>
+
+<section class="card">
+  <label for="rg_in">データ（1行に「x y」。タブ・カンマ・空白区切り。Excel からのコピーも可）</label>
+  <textarea id="rg_in" spellcheck="false" placeholder="濃度  吸光度&#10;0  0.002&#10;1  0.105"></textarea>
+  <p><button class="btn" id="rg_go" type="button">計算する</button> <button class="btn sub" id="rg_sample" type="button">サンプルデータで試す</button> <button class="btn sub" id="rg_clear" type="button">クリア</button></p>
+  <div id="rg_err" class="msg err" hidden></div>
+  <div id="rg_warn" class="msg warn" hidden></div>
+  <div id="rg_out" hidden>
+    <div class="result">
+      <div>回帰直線</div>
+      <div class="big" id="rg_eq"></div>
+      <dl>
+        <dt>傾き a</dt><dd id="rg_a"></dd>
+        <dt>切片 b</dt><dd id="rg_b"></dd>
+        <dt>相関係数 r</dt><dd id="rg_r"></dd>
+        <dt>決定係数 R²</dt><dd id="rg_r2"></dd>
+        <dt>データ点数 n</dt><dd id="rg_n"></dd>
+      </dl>
+    </div>
+    <h3>グラフ</h3>
+    <svg class="plot" id="rg_svg" viewBox="0 0 640 420" role="img" aria-label="検量線のグラフ"></svg>
+    <h3>各点の当てはめ値と残差</h3>
+    <div class="scroll"><table id="rg_tab"><thead><tr><th>x</th><th>y</th><th>当てはめ値 ŷ</th><th>残差 y − ŷ</th></tr></thead><tbody></tbody></table></div>
+    <h3>予測</h3>
+    <div class="row">
+      <div><label for="rg_px">x から y を予測：x ＝</label><div class="unit"><input type="text" id="rg_px" inputmode="decimal"><button class="btn small" id="rg_pxgo" type="button">計算</button></div><div id="rg_py" class="note"></div></div>
+      <div><label for="rg_py2">y から x を逆算：y ＝</label><div class="unit"><input type="text" id="rg_py2" inputmode="decimal"><button class="btn small" id="rg_pygo" type="button">計算</button></div><div id="rg_px2" class="note"></div></div>
+    </div>
+    <p class="note">この簡易版では、傾き・切片の標準誤差や未知試料の不確かさは計算しません。</p>
+  </div>
+</section>
+
+<h2>使い方</h2>
+<ol>
+  <li>Excel などで x 列と y 列を選び、コピーして上の欄に貼り付けます。手で入力する場合は、1行に「x y」を空白で区切って書きます。</li>
+  <li>先頭の見出し行（「濃度 吸光度」など）と、行頭が # の行は自動で無視されます。</li>
+  <li>「計算する」を押すと、式・グラフ・残差の表が表示されます。</li>
+</ol>
+
+<h2>計算式</h2>
+<p>重みなしの最小二乗法で、残差の二乗和が最小になる直線を求めます。</p>
+<div class="formula">
+傾き a ＝ Σ(xᵢ − x̄)(yᵢ − ȳ) ÷ Σ(xᵢ − x̄)²<br>
+切片 b ＝ ȳ − a x̄<br>
+相関係数 r ＝ Σ(xᵢ − x̄)(yᵢ − ȳ) ÷ √{Σ(xᵢ − x̄)² × Σ(yᵢ − ȳ)²}<br>
+決定係数 R² ＝ r²
+</div>
+
+<h2>よくある間違い</h2>
+<ul>
+  <li>検量線の範囲外まで直線を延長して濃度を求めてしまう（外挿）。範囲内かどうかを確認します。</li>
+  <li>R² が高ければ必ず良い検量線だと考えてしまう。残差の表やグラフで、曲がっていないか、外れた点がないかを見ます。</li>
+  <li>x と y を逆にして貼り付けてしまう。1列目が濃度（x）です。</li>
+  <li>空試験（ブランク）の値を引き忘れている。</li>
+</ul>
+
+<section class="card booth">
+  <h2 style="margin-top:.2em">レポート用の検量線を仕上げたいときは</h2>
+  <p><a href="https://booth.pm/ja/items/9367184" rel="noopener">検量線レポートツール</a>（980円）では、同じ濃度の繰り返し測定、傾き・切片の標準誤差、95%信頼帯、未知試料の濃度と不確かさ・95%信頼区間、LOD・LOQ の目安、レポート用のグラフPNG・表のコピーに対応しています。まずは<a href="https://booth.pm/ja/items/9377781" rel="noopener">無料体験版</a>も試せます。</p>
+</section>
+
+<section class="card booth" id="booth">
+  <h2 style="margin-top:.2em">レポート作成をもっと楽に：BOOTH の実験ツール</h2>
+  <p>このサイトの無料ツールは、計算の確認やすばやい見積もり向けの簡易版です。レポート用のグラフ・表の作成、不確かさの計算、印刷用シートなどが必要なときは、ブラウザだけで動く BOOTH のツール（作成：ラボノート）もご覧ください。</p>
+  <ul>
+    <li><a href="https://booth.pm/ja/items/9367184" rel="noopener">検量線レポートツール</a>（980円）：回帰の標準誤差・信頼帯、未知試料の濃度と不確かさ、グラフPNG</li>
+    <li><a href="https://booth.pm/ja/items/9367962" rel="noopener">誤差・統計レポートツール</a>（980円）：誤差伝播、Q検定・Grubbs検定、2群の比較など</li>
+    <li><a href="https://booth.pm/ja/items/9390232" rel="noopener">滴定曲線ツール</a>（980円）：微分曲線による当量点の検出、pKa の推定</li>
+    <li><a href="https://booth.pm/ja/items/9401275" rel="noopener">試薬調製・希釈計算ツール</a>（980円）：試薬プリセット、段階希釈、A4 調製シート</li>
+    <li><a href="https://booth.pm/ja/items/9401296" rel="noopener">実験レポート3点セット</a>（1,480円）：検量線＋誤差・統計＋滴定曲線</li>
+    <li>無料体験版：<a href="https://booth.pm/ja/items/9377781" rel="noopener">検量線ツール 体験版</a> ／ <a href="https://booth.pm/ja/items/9377808" rel="noopener">誤差・統計ツール 体験版</a></li>
+  </ul>
+  <p class="note">リンク先は BOOTH（外部サイト）です。価格は 2026年12月時点のものです。</p>
+</section>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../index.html">トップ</a><a href="../about.html">このサイトについて</a><a href="../privacy.html">プライバシーポリシー</a><a href="https://yururururururi.booth.pm/" rel="noopener">BOOTHショップ</a>
+  <p>© ラボノート ｜ 計算結果は目安です。授業・実験書の指示を優先してください。</p>
+</div></footer>
+<script src="../assets/calc.js"></script>
+<script>
+(function(){
+  var C = LabCalc, MAXP = 10, last = null;
+  var SAMPLE = "濃度\t吸光度\n0\t0.002\n1.0\t0.108\n2.0\t0.205\n3.0\t0.310\n4.0\t0.402\n5.0\t0.511";
+  function $(id){ return document.getElementById(id); }
+  function show(el, on){ el.hidden = !on; }
+  function g(x){ if (!isFinite(x)) return "—"; return String(Number(x.toPrecision(5))).replace("-", "−"); }
+  function esc(s){ return String(s).replace("-", "−").replace(/[&<>]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); }
+
+  function niceTicks(lo, hi, n){
+    var span = hi - lo; if (span <= 0) span = Math.abs(hi) || 1;
+    var raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / mag;
+    var step = (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mag;
+    var start = Math.ceil(lo / step - 1e-9) * step, out = [];
+    for (var v = start; v <= hi + 1e-9 * step; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+    return out;
+  }
+  function draw(res){
+    var W = 640, H = 420, L = 70, R = 20, T = 20, B = 60;
+    var xs = res.fitted.map(function(p){ return p.x; }), ys = res.fitted.map(function(p){ return p.y; });
+    var xmin = Math.min.apply(null, xs), xmax = Math.max.apply(null, xs);
+    var px = (xmax - xmin) * 0.08 || Math.abs(xmax) * 0.1 || 1;
+    var x0 = xmin - px, x1 = xmax + px;
+    var ly0 = res.slope * x0 + res.intercept, ly1 = res.slope * x1 + res.intercept;
+    var ymin = Math.min.apply(null, ys.concat([ly0, ly1])), ymax = Math.max.apply(null, ys.concat([ly0, ly1]));
+    var py = (ymax - ymin) * 0.08 || Math.abs(ymax) * 0.1 || 1;
+    var y0 = ymin - py, y1 = ymax + py;
+    var X = function(x){ return L + (x - x0) / (x1 - x0) * (W - L - R); };
+    var Y = function(y){ return H - B - (y - y0) / (y1 - y0) * (H - T - B); };
+    var s = '';
+    niceTicks(x0, x1, 6).forEach(function(t){ var xx = X(t); s += '<line x1="'+xx+'" y1="'+T+'" x2="'+xx+'" y2="'+(H-B)+'" stroke="#e6ebef"/><text x="'+xx+'" y="'+(H-B+20)+'" text-anchor="middle" font-size="13" fill="#444">'+g(t)+'</text>'; });
+    niceTicks(y0, y1, 5).forEach(function(t){ var yy = Y(t); s += '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="#e6ebef"/><text x="'+(L-8)+'" y="'+(yy+4)+'" text-anchor="end" font-size="13" fill="#444">'+g(t)+'</text>'; });
+    s += '<rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="none" stroke="#888"/>';
+    s += '<line x1="'+X(x0)+'" y1="'+Y(ly0)+'" x2="'+X(x1)+'" y2="'+Y(ly1)+'" stroke="#c0392b" stroke-width="2"/>';
+    res.fitted.forEach(function(p){ s += '<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="5" fill="#0f6e8c" fill-opacity="0.85"/>'; });
+    s += '<text x="'+((L+W-R)/2)+'" y="'+(H-14)+'" text-anchor="middle" font-size="15">x（濃度など）</text>';
+    s += '<text transform="translate(20,'+((T+H-B)/2)+') rotate(-90)" text-anchor="middle" font-size="15">y（吸光度など）</text>';
+    $("rg_svg").innerHTML = s;
+  }
+  function run(){
+    var err = $("rg_err"), warn = $("rg_warn"); show(err,false); show(warn,false);
+    try {
+      var p = C.parsePairs($("rg_in").value);
+      if (p.points.length === 0) throw new Error("データがありません。1行に「x y」の形で入力してください。");
+      if (p.points.length > MAXP) throw new Error("この簡易版で扱えるのは " + MAXP + " 点までです（" + p.points.length + " 点が入力されています）。点数がもっと多い場合や、繰り返し測定がある場合は、検量線レポートツールをご利用ください。");
+      var res = C.linreg(p.points); last = res;
+      var sign = res.intercept < 0 ? " − " : " ＋ ";
+      $("rg_eq").textContent = "y ＝ " + g(res.slope) + " x" + sign + g(Math.abs(res.intercept));
+      $("rg_a").textContent = g(res.slope); $("rg_b").textContent = g(res.intercept);
+      $("rg_r").textContent = isFinite(res.r) ? res.r.toFixed(5) : "—（y がすべて同じ）";
+      $("rg_r2").textContent = isFinite(res.r2) ? res.r2.toFixed(5) : "—";
+      $("rg_n").textContent = res.n;
+      var tb = document.querySelector("#rg_tab tbody");
+      tb.innerHTML = res.fitted.map(function(q){ return "<tr><td>"+esc(g(q.x))+"</td><td>"+esc(g(q.y))+"</td><td>"+esc(g(q.yhat))+"</td><td>"+esc(g(q.resid))+"</td></tr>"; }).join("");
+      draw(res);
+      var ws = [];
+      if (p.skipped.length) ws.push("見出し行など、数値として読めない行（" + p.skipped.join("、") + "行目）は計算に使っていません。");
+      if (res.n === 2) ws.push("2点だけでは直線が必ずぴったり合うため、当てはまりの良さは判断できません。");
+      if (isFinite(res.r2) && res.r2 < 0.99 && res.n > 2) ws.push("R² が 0.99 未満です。グラフと残差を見て、曲がっていないか、外れた点がないか確認してください。");
+      if (ws.length) { warn.textContent = ws.join(" "); show(warn, true); }
+      $("rg_py").textContent = ""; $("rg_px2").textContent = "";
+      show($("rg_out"), true);
+    } catch(e){ err.textContent = e.message; show(err,true); show($("rg_out"), false); last = null; }
+  }
+  function pv(id){ var s = C.toHalf($(id).value).trim(); var v = Number(s); if (s === "" || !isFinite(v)) throw new Error("数値を入力してください。"); return v; }
+  $("rg_go").addEventListener("click", run);
+  $("rg_sample").addEventListener("click", function(){ $("rg_in").value = SAMPLE; run(); });
+  $("rg_clear").addEventListener("click", function(){ $("rg_in").value = ""; show($("rg_out"), false); show($("rg_err"), false); show($("rg_warn"), false); last = null; });
+  $("rg_pxgo").addEventListener("click", function(){ if (!last) return; try { var x = pv("rg_px"); var y = last.slope * x + last.intercept; var o = (x < last.xmin || x > last.xmax) ? "（検量線の範囲外：外挿）" : ""; $("rg_py").textContent = "y ＝ " + g(y) + o; } catch(e){ $("rg_py").textContent = e.message; } });
+  $("rg_pygo").addEventListener("click", function(){ if (!last) return; try { if (last.slope === 0) throw new Error("傾きが 0 なので x を逆算できません。"); var y = pv("rg_py2"); var x = (y - last.intercept) / last.slope; var o = (x < last.xmin || x > last.xmax) ? "（検量線の範囲外：外挿）" : ""; $("rg_px2").textContent = "x ＝ " + g(x) + o; } catch(e){ $("rg_px2").textContent = e.message; } });
+})();
+</script>
+</body>
+</html>

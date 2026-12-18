@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外れ値検定（Dixon Q検定・Grubbs検定）（無料）｜ラボノート 化学実験の無料計算ツール</title>
+<meta name="description" content="繰り返し測定のデータに外れ値があるかを調べる無料ツール。Dixon の Q 検定（n＝3〜10）と Grubbs 検定（n＝3〜20）の統計量と臨界値を比べて判定し、使い分けと注意点も解説します。">
+<meta name="author" content="ラボノート">
+<meta property="og:type" content="website">
+<meta property="og:title" content="外れ値検定（Dixon Q検定・Grubbs検定）（無料）｜ラボノート 化学実験の無料計算ツール">
+<meta property="og:description" content="繰り返し測定のデータに外れ値があるかを調べる無料ツール。Dixon の Q 検定（n＝3〜10）と Grubbs 検定（n＝3〜20）の統計量と臨界値を比べて判定し、使い分けと注意点も解説します。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="ラボノート 化学実験の無料計算ツール">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://qwert1006.github.io/labnote-chem-tools/tools/outlier.html">
+<meta property="og:url" content="https://qwert1006.github.io/labnote-chem-tools/tools/outlier.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">ラボノート<small>化学実験の無料計算ツール</small></a>
+  <nav class="site" aria-label="メインメニュー">
+      <a href="../index.html">トップ</a>
+      <a href="../tools/sigfig.html">有効数字</a>
+      <a href="../tools/molarity.html">モル濃度・希釈</a>
+      <a href="../tools/regression.html">簡易検量線</a>
+      <a href="../tools/error-propagation.html">誤差伝播</a>
+      <a href="../tools/outlier.html" aria-current="page">外れ値検定</a>
+      <a href="../about.html">このサイトについて</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+<p class="crumbs"><a href="../index.html">トップ</a> ＞ 外れ値検定</p>
+<h1>外れ値検定（Dixon の Q 検定・Grubbs 検定）</h1>
+<p class="lead">繰り返し測定したデータの中に、他から大きく離れた値（外れ値）があるかを検定します。Dixon の Q 検定（データ数 3〜10）と Grubbs 検定（データ数 3〜20）に対応し、統計量と臨界値を比べて判定を表示します。</p>
+
+<section class="card">
+  <label for="ol_in">データ（改行・空白・カンマ区切り。1行に1つでも、横に並べても可）</label>
+  <textarea id="ol_in" spellcheck="false" placeholder="12.31&#10;12.28&#10;12.35">12.31
+12.28
+12.35
+12.30
+12.52
+12.29</textarea>
+  <div class="row">
+    <div><label for="ol_qc">Q 検定の信頼水準</label><select id="ol_qc"><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select></div>
+    <div><label for="ol_gc">Grubbs 検定の信頼水準</label><select id="ol_gc"><option value="95" selected>95%</option><option value="99">99%</option></select></div>
+  </div>
+  <p><button class="btn" id="ol_go" type="button">検定する</button> <button class="btn sub" id="ol_sample" type="button">例を入れる</button> <button class="btn sub" id="ol_clear" type="button">クリア</button></p>
+  <div id="ol_err" class="msg err" hidden></div>
+  <div id="ol_out" hidden>
+    <div class="result">
+      <div>データの要約</div>
+      <dl>
+        <dt>データ数 n</dt><dd id="ol_n"></dd>
+        <dt>平均</dt><dd id="ol_mean"></dd>
+        <dt>標準偏差 s</dt><dd id="ol_sd"></dd>
+        <dt>中央値</dt><dd id="ol_med"></dd>
+        <dt>小さい順</dt><dd id="ol_sorted"></dd>
+      </dl>
+    </div>
+    <h3>Dixon の Q 検定</h3>
+    <div id="ol_q_err" class="msg warn" hidden></div>
+    <div id="ol_q_box">
+      <div class="result">
+        <div class="big" id="ol_q_judge"></div>
+        <dl>
+          <dt>疑わしい値</dt><dd id="ol_q_val"></dd>
+          <dt>Q</dt><dd id="ol_q"></dd>
+          <dt>臨界値 Q<sub>crit</sub></dt><dd id="ol_q_crit"></dd>
+        </dl>
+        <div class="note" id="ol_q_detail"></div>
+      </div>
+    </div>
+    <h3>Grubbs 検定</h3>
+    <div id="ol_g_err" class="msg warn" hidden></div>
+    <div id="ol_g_box">
+      <div class="result">
+        <div class="big" id="ol_g_judge"></div>
+        <dl>
+          <dt>疑わしい値</dt><dd id="ol_g_val"></dd>
+          <dt>G</dt><dd id="ol_g"></dd>
+          <dt>臨界値 G<sub>crit</sub></dt><dd id="ol_g_crit"></dd>
+        </dl>
+        <div class="note" id="ol_g_detail"></div>
+      </div>
+    </div>
+  </div>
+  <div id="ol_warn" class="msg warn" hidden></div>
+</section>
+
+<h2>使い方</h2>
+<ol>
+  <li>繰り返し測定した値を上の欄に貼り付けます。改行・空白・カンマのどれで区切っても構いません。行頭が # の部分は無視されます。</li>
+  <li>信頼水準を選び、「検定する」を押します。学生実験では 95% がよく使われます。</li>
+  <li>「統計量 ＞ 臨界値」なら外れ値と判定されます。データ数が範囲外の検定は、その旨を表示して省略します。</li>
+</ol>
+
+<h2>計算式</h2>
+<h3>Dixon の Q 検定</h3>
+<p>データを小さい順に x₁ ≦ x₂ ≦ … ≦ xₙ と並べます。疑わしい値が最小値か最大値かで、次の Q を計算します。</p>
+<div class="formula">
+最小値が疑わしいとき　Q ＝ (x₂ − x₁) ÷ (xₙ − x₁)<br>
+最大値が疑わしいとき　Q ＝ (xₙ − xₙ₋₁) ÷ (xₙ − x₁)
+</div>
+<p>このツールは両方を計算し、大きい方（より離れている側）を検定します。Q が下の表の臨界値より大きければ、その値は外れ値と判定されます。</p>
+<div class="scroll"><table id="ol_qtab">
+<tr><th>n</th><th>90%</th><th>95%</th><th>99%</th></tr>
+<tr><td>3</td><td>0.941</td><td>0.970</td><td>0.994</td></tr>
+<tr><td>4</td><td>0.765</td><td>0.829</td><td>0.926</td></tr>
+<tr><td>5</td><td>0.642</td><td>0.710</td><td>0.821</td></tr>
+<tr><td>6</td><td>0.560</td><td>0.625</td><td>0.740</td></tr>
+<tr><td>7</td><td>0.507</td><td>0.568</td><td>0.680</td></tr>
+<tr><td>8</td><td>0.468</td><td>0.526</td><td>0.634</td></tr>
+<tr><td>9</td><td>0.437</td><td>0.493</td><td>0.598</td></tr>
+<tr><td>10</td><td>0.412</td><td>0.466</td><td>0.568</td></tr>
+</table></div>
+<p class="note">Dixon の r₁₀ 統計量（両側）の臨界値。Rorabacher, <i>Anal. Chem.</i> 1991, 63, 139–146 の Table I によります。</p>
+
+<h3>Grubbs 検定</h3>
+<div class="formula">
+G ＝ max|xᵢ − x̄| ÷ s　　（x̄：平均、s：標準偏差（n − 1 で割る））
+</div>
+<p>平均から最も離れた値について G を計算し、臨界値より大きければ外れ値と判定されます。</p>
+<div class="scroll"><table id="ol_gtab">
+<tr><th>n</th><th>95%</th><th>99%</th><th>n</th><th>95%</th><th>99%</th></tr>
+<tr><td>3</td><td>1.1543</td><td>1.1547</td><td>12</td><td>2.4116</td><td>2.6357</td></tr>
+<tr><td>4</td><td>1.4812</td><td>1.4962</td><td>13</td><td>2.4620</td><td>2.6990</td></tr>
+<tr><td>5</td><td>1.7150</td><td>1.7637</td><td>14</td><td>2.5073</td><td>2.7554</td></tr>
+<tr><td>6</td><td>1.8871</td><td>1.9728</td><td>15</td><td>2.5483</td><td>2.8061</td></tr>
+<tr><td>7</td><td>2.0200</td><td>2.1391</td><td>16</td><td>2.5857</td><td>2.8521</td></tr>
+<tr><td>8</td><td>2.1266</td><td>2.2744</td><td>17</td><td>2.6200</td><td>2.8940</td></tr>
+<tr><td>9</td><td>2.2150</td><td>2.3868</td><td>18</td><td>2.6516</td><td>2.9325</td></tr>
+<tr><td>10</td><td>2.2900</td><td>2.4821</td><td>19</td><td>2.6809</td><td>2.9680</td></tr>
+<tr><td>11</td><td>2.3547</td><td>2.5641</td><td>20</td><td>2.7082</td><td>3.0008</td></tr>
+</table></div>
+<p class="note">Grubbs 検定（両側）の臨界値。G<sub>crit</sub> ＝ ((n − 1)/√n) × √{t² ÷ (n − 2 ＋ t²)}、t は自由度 n − 2 の t 分布の上側 α/(2n) 点（α ＝ 0.05 または 0.01）から計算し、公表されている表と照合しました。小数第4位までの丸めで、表によって末尾が 1 違うことがあります（例：n ＝ 4、95% は 1.4812 または 1.4813）。</p>
+
+<h3>計算例</h3>
+<p>ある量を6回測定して、12.31、12.28、12.35、12.30、12.52、12.29 を得たとき（信頼水準 95%）。</p>
+<div class="formula">
+小さい順：12.28、12.29、12.30、12.31、12.35、12.52<br>
+Q ＝ (12.52 − 12.35) ÷ (12.52 − 12.28) ＝ 0.17 ÷ 0.24 ＝ 0.708 ＞ 0.625（n ＝ 6、95%）→ 外れ値と判定<br>
+平均 x̄ ＝ 12.3417、s ＝ 0.0906<br>
+G ＝ (12.52 − 12.3417) ÷ 0.0906 ＝ 1.967 ＞ 1.8871（n ＝ 6、95%）→ 外れ値と判定
+</div>
+
+<h2>どちらを使うか</h2>
+<ul>
+  <li><strong>Dixon の Q 検定</strong>：計算が簡単で、データ数が少ない（3〜10 程度）ときに学生実験でよく使われます。この簡易版は n ＝ 3〜10 に対応しています。</li>
+  <li><strong>Grubbs 検定</strong>：平均と標準偏差を使うので、データ全体のばらつきを反映します。データ数が多いときにも使え、この簡易版は n ＝ 3〜20 に対応しています。</li>
+  <li>授業や実験書で検定方法が指定されている場合は、そちらに従ってください。2つの検定で判定が食い違うこともあります。</li>
+</ul>
+
+<h2>注意点</h2>
+<ul>
+  <li>どちらの検定も、データが正規分布に従うことを仮定しています。</li>
+  <li>1つの外れ値を検出するための検定です。外れ値が2つ以上あると、互いの影響で検出できないことがあります。</li>
+  <li>外れ値と判定されても、それだけで捨ててよいわけではありません。記録ミスや操作ミスなど、原因を確かめてから扱います。判断の過程をレポートに書くとよいでしょう。</li>
+  <li>信頼水準を変えると判定が変わることがあります。どの信頼水準で検定したかを明記してください。</li>
+  <li>データ数が少ないほど、外れ値かどうかの判断は不確かになります。</li>
+</ul>
+
+<section class="card booth">
+  <h2 style="margin-top:.2em">外れ値の処理と誤差・統計の計算をまとめて行いたいときは</h2>
+  <p><a href="https://booth.pm/ja/items/9367962" rel="noopener">誤差・統計レポートツール</a>（980円）では、繰り返し測定の平均・標準偏差・信頼区間、Q検定・Grubbs検定による外れ値の判定、誤差伝播、2群の比較に対応しています。<a href="https://booth.pm/ja/items/9377808" rel="noopener">無料体験版</a>もあります。</p>
+</section>
+
+<section class="card booth" id="booth">
+  <h2 style="margin-top:.2em">レポート作成をもっと楽に：BOOTH の実験ツール</h2>
+  <p>このサイトの無料ツールは、計算の確認やすばやい見積もり向けの簡易版です。レポート用のグラフ・表の作成、不確かさの計算、印刷用シートなどが必要なときは、ブラウザだけで動く BOOTH のツール（作成：ラボノート）もご覧ください。</p>
+  <ul>
+    <li><a href="https://booth.pm/ja/items/9367184" rel="noopener">検量線レポートツール</a>（980円）：回帰の標準誤差・信頼帯、未知試料の濃度と不確かさ、グラフPNG</li>
+    <li><a href="https://booth.pm/ja/items/9367962" rel="noopener">誤差・統計レポートツール</a>（980円）：誤差伝播、Q検定・Grubbs検定、2群の比較など</li>
+    <li><a href="https://booth.pm/ja/items/9390232" rel="noopener">滴定曲線ツール</a>（980円）：微分曲線による当量点の検出、pKa の推定</li>
+    <li><a href="https://booth.pm/ja/items/9401275" rel="noopener">試薬調製・希釈計算ツール</a>（980円）：試薬プリセット、段階希釈、A4 調製シート</li>
+    <li><a href="https://booth.pm/ja/items/9401296" rel="noopener">実験レポート3点セット</a>（1,480円）：検量線＋誤差・統計＋滴定曲線</li>
+    <li>無料体験版：<a href="https://booth.pm/ja/items/9377781" rel="noopener">検量線ツール 体験版</a> ／ <a href="https://booth.pm/ja/items/9377808" rel="noopener">誤差・統計ツール 体験版</a></li>
+  </ul>
+  <p class="note">リンク先は BOOTH（外部サイト）です。価格は 2026年12月時点のものです。</p>
+</section>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../index.html">トップ</a><a href="../about.html">このサイトについて</a><a href="../privacy.html">プライバシーポリシー</a><a href="https://yururururururi.booth.pm/" rel="noopener">BOOTHショップ</a>
+  <p>© ラボノート ｜ 計算結果は目安です。授業・実験書の指示を優先してください。</p>
+</div></footer>
+<script src="../assets/calc.js"></script>
+<script>
+(function(){
+  var C = LabCalc;
+  function $(id){ return document.getElementById(id); }
+  function show(el, on){ el.hidden = !on; }
+  function minus(s){ return String(s).replace(/-/g, "−"); }
+  function fmtIn(x){ return minus(String(Number(x.toPrecision(8)))); }
+  function f4(x){ return minus(x.toFixed(4)); }
+  function f3(x){ return minus(x.toFixed(3)); }
+  var SAMPLES = ["12.31\n12.28\n12.35\n12.30\n12.52\n12.29", "0.189\n0.167\n0.187\n0.183\n0.186\n0.182\n0.181\n0.184\n0.181\n0.177", "12.31, 12.28, 12.35, 12.30, 12.33, 12.29"];
+  var si = 1;
+  function run(){
+    var err = $("ol_err"); show(err, false); show($("ol_warn"), false);
+    try {
+      var v = C.parseList($("ol_in").value).values;
+      if (v.length < 3) throw new Error("データは3個以上必要です（現在 " + v.length + " 個）。");
+      var st = C.basicStats(v);
+      $("ol_n").textContent = st.n;
+      $("ol_mean").textContent = fmtIn(st.mean);
+      $("ol_sd").textContent = fmtIn(st.sd);
+      $("ol_med").textContent = fmtIn(st.median);
+      $("ol_sorted").textContent = st.sorted.map(fmtIn).join("、");
+      var ws = [];
+      // Q
+      try {
+        var q = C.dixonQ(v, $("ol_qc").value);
+        var names = q.candidates.map(function(c){ return fmtIn(c.value) + "（" + c.side + "）"; }).join("、");
+        $("ol_q_val").textContent = names;
+        $("ol_q").textContent = f3(q.Q);
+        $("ol_q_crit").textContent = q.crit.toFixed(3) + "（n ＝ " + q.n + "、" + q.conf + "%）";
+        $("ol_q_judge").textContent = q.outlier ? "外れ値と判定されます" : "外れ値とは判定されません";
+        $("ol_q_detail").textContent = "Q ＝ " + f3(q.Q) + (q.outlier ? " ＞ " : " ≦ ") + "臨界値 " + q.crit.toFixed(3) + "。最小値側の Q ＝ " + f3(q.qLow) + "、最大値側の Q ＝ " + f3(q.qHigh) + "。";
+        show($("ol_q_box"), true); show($("ol_q_err"), false);
+      } catch(e) { $("ol_q_err").textContent = e.message; show($("ol_q_err"), true); show($("ol_q_box"), false); }
+      // Grubbs
+      try {
+        var g = C.grubbsTest(v, $("ol_gc").value);
+        $("ol_g_val").textContent = fmtIn(g.value) + "（" + g.side + "）";
+        $("ol_g").textContent = f3(g.G);
+        $("ol_g_crit").textContent = g.crit.toFixed(4) + "（n ＝ " + g.n + "、" + g.conf + "%）";
+        $("ol_g_judge").textContent = g.outlier ? "外れ値と判定されます" : "外れ値とは判定されません";
+        $("ol_g_detail").textContent = "G ＝ " + f3(g.G) + (g.outlier ? " ＞ " : " ≦ ") + "臨界値 " + g.crit.toFixed(4) + "。";
+        show($("ol_g_box"), true); show($("ol_g_err"), false);
+      } catch(e) { $("ol_g_err").textContent = e.message; show($("ol_g_err"), true); show($("ol_g_box"), false); }
+      if (v.length > 20) ws.push("データが 21 個以上あるため、この簡易版では検定できません。");
+      if (ws.length) { $("ol_warn").textContent = ws.join(" "); show($("ol_warn"), true); }
+      show($("ol_out"), true);
+    } catch(e) { err.textContent = e.message; show(err, true); show($("ol_out"), false); }
+  }
+  $("ol_go").addEventListener("click", run);
+  $("ol_qc").addEventListener("change", run);
+  $("ol_gc").addEventListener("change", run);
+  $("ol_sample").addEventListener("click", function(){ $("ol_in").value = SAMPLES[si++ % SAMPLES.length]; run(); });
+  $("ol_clear").addEventListener("click", function(){ $("ol_in").value = ""; show($("ol_out"), false); show($("ol_err"), false); show($("ol_warn"), false); });
+  run();
+})();
+</script>
+</body>
+</html>
