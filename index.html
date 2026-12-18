@@ -3,19 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ラボノート 化学実験の無料計算ツール｜有効数字・モル濃度・希釈・検量線・誤差伝播・外れ値検定</title>
-<meta name="description" content="大学の化学実験レポートに役立つ無料の計算ツール集。有効数字の丸め、モル濃度・希釈の計算、簡易的な検量線（直線回帰）、誤差伝播、外れ値の検定（Q検定・Grubbs検定）をブラウザだけで計算できます。">
+<title>ラボノート 化学実験の無料計算ツール｜有効数字・モル濃度・希釈・検量線・誤差伝播・外れ値検定・pH・緩衝液</title>
+<meta name="description" content="大学の化学実験レポートに役立つ無料の計算ツール集。有効数字の丸め、モル濃度・希釈の計算、簡易的な検量線（直線回帰）、誤差伝播、外れ値の検定（Q検定・Grubbs検定）、pH・緩衝液の計算をブラウザだけで計算できます。">
 <meta name="author" content="ラボノート">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ラボノート 化学実験の無料計算ツール｜有効数字・モル濃度・希釈・検量線・誤差伝播・外れ値検定">
-<meta property="og:description" content="大学の化学実験レポートに役立つ無料の計算ツール集。有効数字の丸め、モル濃度・希釈の計算、簡易的な検量線（直線回帰）、誤差伝播、外れ値の検定（Q検定・Grubbs検定）をブラウザだけで計算できます。">
+<meta property="og:description" content="大学の化学実験レポートに役立つ無料の計算ツール集。有効数字の丸め、モル濃度・希釈の計算、簡易的な検量線（直線回帰）、誤差伝播、外れ値の検定（Q検定・Grubbs検定）、pH・緩衝液の計算をブラウザだけで計算できます。">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="ラボノート 化学実験の無料計算ツール">
-<meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://qwert1006.github.io/labnote-chem-tools/">
 <meta property="og:url" content="https://qwert1006.github.io/labnote-chem-tools/">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://qwert1006.github.io/labnote-chem-tools/#website",
+   "name": "ラボノート 化学実験の無料計算ツール",
+   "url": "https://qwert1006.github.io/labnote-chem-tools/",
+   "inLanguage": "ja",
+   "author": {
+    "@type": "Person",
+    "name": "ラボノート"
+   }
+  },
+  {
+   "@type": "ItemList",
+   "name": "無料ツール一覧",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "有効数字の丸め・四則演算",
+     "url": "https://qwert1006.github.io/labnote-chem-tools/tools/sigfig.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "モル濃度・希釈かんたん計算",
+     "url": "https://qwert1006.github.io/labnote-chem-tools/tools/molarity.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "簡易検量線（直線回帰）",
+     "url": "https://qwert1006.github.io/labnote-chem-tools/tools/regression.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "誤差伝播 簡易計算",
+     "url": "https://qwert1006.github.io/labnote-chem-tools/tools/error-propagation.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "外れ値検定（Dixon Q検定・Grubbs検定）",
+     "url": "https://qwert1006.github.io/labnote-chem-tools/tools/outlier.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "name": "pH・緩衝液の計算",
+     "url": "https://qwert1006.github.io/labnote-chem-tools/tools/ph-buffer.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -27,6 +87,7 @@
       <a href="tools/regression.html">簡易検量線</a>
       <a href="tools/error-propagation.html">誤差伝播</a>
       <a href="tools/outlier.html">外れ値検定</a>
+      <a href="tools/ph-buffer.html">pH・緩衝液</a>
       <a href="about.html">このサイトについて</a>
   </nav>
 </div></header>
@@ -42,6 +103,7 @@
   <div class="card"><h3><a href="tools/regression.html">簡易検量線（直線回帰）</a></h3><p>濃度と吸光度などのデータを貼り付けると、最小二乗法で回帰直線 y＝ax＋b と相関係数を求め、グラフを表示します。</p><p><span class="tag">無料</span> <a class="btn small" href="tools/regression.html">使ってみる</a></p></div>
   <div class="card"><h3><a href="tools/error-propagation.html">誤差伝播 簡易計算</a></h3><p>測定値の不確かさが、和・差、積・商、べき乗の計算結果にどれだけ伝わるかを計算します。絶対不確かさと相対不確かさを表示します。</p><p><span class="tag">無料</span> <a class="btn small" href="tools/error-propagation.html">使ってみる</a></p></div>
   <div class="card"><h3><a href="tools/outlier.html">外れ値検定（Q検定・Grubbs検定）</a></h3><p>繰り返し測定のデータに外れ値があるかを、Dixon の Q 検定（3〜10個）と Grubbs 検定（3〜20個）で判定します。臨界値の表も載せています。</p><p><span class="tag">無料</span> <a class="btn small" href="tools/outlier.html">使ってみる</a></p></div>
+  <div class="card"><h3><a href="tools/ph-buffer.html">pH・緩衝液の計算</a></h3><p>強酸・強塩基の pH、弱酸の pH（pKa と濃度から）、Henderson-Hasselbalch 式による緩衝液の pH と、目標の pH にするための混合比を計算します。</p><p><span class="tag">無料</span> <a class="btn small" href="tools/ph-buffer.html">使ってみる</a></p></div>
 </div>
 <p class="note">今後も、解説やツールを少しずつ追加していく予定です。</p>
 

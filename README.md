@@ -1,5 +1,5 @@
 # ラボノート 化学実験の無料計算ツール
 
-大学の化学実験向けの無料計算ツール集です。 https://qwert1006.github.io/labnote-chem-tools/
+大学の化学実験向けの無料計算ツール集です（有効数字、モル濃度・希釈、検量線、誤差伝播、外れ値検定、pH・緩衝液）。 https://qwert1006.github.io/labnote-chem-tools/
 
 作成: ラボノート
