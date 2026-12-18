@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qwert1006.github.io/labnote-chem-tools/sitemap.xml

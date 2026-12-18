@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ラボノート 化学実験の無料計算ツール｜有効数字・モル濃度・希釈・検量線・誤差伝播・外れ値検定</title>
+<meta name="description" content="大学の化学実験レポートに役立つ無料の計算ツール集。有効数字の丸め、モル濃度・希釈の計算、簡易的な検量線（直線回帰）、誤差伝播、外れ値の検定（Q検定・Grubbs検定）をブラウザだけで計算できます。">
+<meta name="author" content="ラボノート">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ラボノート 化学実験の無料計算ツール｜有効数字・モル濃度・希釈・検量線・誤差伝播・外れ値検定">
+<meta property="og:description" content="大学の化学実験レポートに役立つ無料の計算ツール集。有効数字の丸め、モル濃度・希釈の計算、簡易的な検量線（直線回帰）、誤差伝播、外れ値の検定（Q検定・Grubbs検定）をブラウザだけで計算できます。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="ラボノート 化学実験の無料計算ツール">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://qwert1006.github.io/labnote-chem-tools/">
+<meta property="og:url" content="https://qwert1006.github.io/labnote-chem-tools/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">ラボノート<small>化学実験の無料計算ツール</small></a>
+  <nav class="site" aria-label="メインメニュー">
+      <a href="index.html" aria-current="page">トップ</a>
+      <a href="tools/sigfig.html">有効数字</a>
+      <a href="tools/molarity.html">モル濃度・希釈</a>
+      <a href="tools/regression.html">簡易検量線</a>
+      <a href="tools/error-propagation.html">誤差伝播</a>
+      <a href="tools/outlier.html">外れ値検定</a>
+      <a href="about.html">このサイトについて</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>化学実験の計算を、ブラウザですぐに</h1>
+<p class="lead">大学の化学実験・学生実験のレポートづくりを手伝う、無料の計算ツール集です。インストール不要で、入力した値が外部に送られることもありません。スマートフォンでも使えます。</p>
+
+<h2>無料ツール</h2>
+<div class="grid">
+  <div class="card"><h3><a href="tools/sigfig.html">有効数字の丸め・四則演算</a></h3><p>数値の有効数字の桁数を数え、指定した桁数で四捨五入します。足し算・引き算、掛け算・割り算の有効数字の処理も確認できます。</p><p><span class="tag">無料</span> <a class="btn small" href="tools/sigfig.html">使ってみる</a></p></div>
+  <div class="card"><h3><a href="tools/molarity.html">モル濃度・希釈かんたん計算</a></h3><p>質量・分子量・体積からモル濃度を求める、必要な試薬の質量を求める、C₁V₁＝C₂V₂ で希釈を計算する、の3つができます。</p><p><span class="tag">無料</span> <a class="btn small" href="tools/molarity.html">使ってみる</a></p></div>
+  <div class="card"><h3><a href="tools/regression.html">簡易検量線（直線回帰）</a></h3><p>濃度と吸光度などのデータを貼り付けると、最小二乗法で回帰直線 y＝ax＋b と相関係数を求め、グラフを表示します。</p><p><span class="tag">無料</span> <a class="btn small" href="tools/regression.html">使ってみる</a></p></div>
+  <div class="card"><h3><a href="tools/error-propagation.html">誤差伝播 簡易計算</a></h3><p>測定値の不確かさが、和・差、積・商、べき乗の計算結果にどれだけ伝わるかを計算します。絶対不確かさと相対不確かさを表示します。</p><p><span class="tag">無料</span> <a class="btn small" href="tools/error-propagation.html">使ってみる</a></p></div>
+  <div class="card"><h3><a href="tools/outlier.html">外れ値検定（Q検定・Grubbs検定）</a></h3><p>繰り返し測定のデータに外れ値があるかを、Dixon の Q 検定（3〜10個）と Grubbs 検定（3〜20個）で判定します。臨界値の表も載せています。</p><p><span class="tag">無料</span> <a class="btn small" href="tools/outlier.html">使ってみる</a></p></div>
+</div>
+<p class="note">今後も、解説やツールを少しずつ追加していく予定です。</p>
+
+<section class="card booth" id="booth">
+  <h2 style="margin-top:.2em">レポート作成をもっと楽に：BOOTH の実験ツール</h2>
+  <p>このサイトの無料ツールは、計算の確認やすばやい見積もり向けの簡易版です。レポート用のグラフ・表の作成、不確かさの計算、印刷用シートなどが必要なときは、ブラウザだけで動く BOOTH のツール（作成：ラボノート）もご覧ください。</p>
+  <ul>
+    <li><a href="https://booth.pm/ja/items/9367184" rel="noopener">検量線レポートツール</a>（980円）：回帰の標準誤差・信頼帯、未知試料の濃度と不確かさ、グラフPNG</li>
+    <li><a href="https://booth.pm/ja/items/9367962" rel="noopener">誤差・統計レポートツール</a>（980円）：誤差伝播、Q検定・Grubbs検定、2群の比較など</li>
+    <li><a href="https://booth.pm/ja/items/9390232" rel="noopener">滴定曲線ツール</a>（980円）：微分曲線による当量点の検出、pKa の推定</li>
+    <li><a href="https://booth.pm/ja/items/9401275" rel="noopener">試薬調製・希釈計算ツール</a>（980円）：試薬プリセット、段階希釈、A4 調製シート</li>
+    <li><a href="https://booth.pm/ja/items/9401296" rel="noopener">実験レポート3点セット</a>（1,480円）：検量線＋誤差・統計＋滴定曲線</li>
+    <li>無料体験版：<a href="https://booth.pm/ja/items/9377781" rel="noopener">検量線ツール 体験版</a> ／ <a href="https://booth.pm/ja/items/9377808" rel="noopener">誤差・統計ツール 体験版</a></li>
+  </ul>
+  <p class="note">リンク先は BOOTH（外部サイト）です。価格は 2026年12月時点のものです。</p>
+</section>
+<h2>ご利用にあたって</h2>
+<ul>
+  <li>計算結果は学習の補助です。最終的な確認と、どの処理方法を使うかの判断はご自身で行ってください。</li>
+  <li>入力したデータはお使いのブラウザの中だけで計算され、サーバーには送信されません。</li>
+</ul>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="index.html">トップ</a><a href="about.html">このサイトについて</a><a href="privacy.html">プライバシーポリシー</a><a href="https://yururururururi.booth.pm/" rel="noopener">BOOTHショップ</a>
+  <p>© ラボノート ｜ 計算結果は目安です。授業・実験書の指示を優先してください。</p>
+</div></footer>
+
+</body>
+</html>
