@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pH・緩衝液の計算（強酸・弱酸・Henderson-Hasselbalch式）（無料）｜ラボノート 化学実験の無料計算ツール</title>
+<meta name="description" content="pH と緩衝液を計算できる無料ツール。強酸・強塩基の pH、弱酸の pH（pKa と濃度から）、Henderson-Hasselbalch 式による緩衝液の pH と、目標 pH にするための混合比・必要量を計算します。">
+<meta name="author" content="ラボノート">
+<meta property="og:type" content="website">
+<meta property="og:title" content="pH・緩衝液の計算（強酸・弱酸・Henderson-Hasselbalch式）（無料）｜ラボノート 化学実験の無料計算ツール">
+<meta property="og:description" content="pH と緩衝液を計算できる無料ツール。強酸・強塩基の pH、弱酸の pH（pKa と濃度から）、Henderson-Hasselbalch 式による緩衝液の pH と、目標 pH にするための混合比・必要量を計算します。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="ラボノート 化学実験の無料計算ツール">
+<link rel="canonical" href="https://qwert1006.github.io/labnote-chem-tools/tools/ph-buffer.html">
+<meta property="og:url" content="https://qwert1006.github.io/labnote-chem-tools/tools/ph-buffer.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "pH・緩衝液の計算",
+   "url": "https://qwert1006.github.io/labnote-chem-tools/tools/ph-buffer.html",
+   "inLanguage": "ja",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Web browser",
+   "browserRequirements": "JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "ラボノート"
+   },
+   "description": "強酸・強塩基の pH、弱酸の pH、Henderson-Hasselbalch 式による緩衝液の pH と混合比を計算する無料ツール。"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "薄い塩酸の pH が 7 より大きくならないのはなぜですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "水自身が電離して H⁺ を出すため、酸をいくら薄めても pH は 7 に近づくだけで 7 を超えません。このツールは水の電離（Kw ＝ 1.0×10⁻¹⁴）を考えた式で計算します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "弱酸の pH はなぜ −log₁₀C で計算できないのですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "弱酸は一部しか電離しないため、電離している H⁺ の濃度は酸の濃度 C より小さくなります。pKa（Ka）と濃度から平衡を考えて計算します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Henderson-Hasselbalch 式の比はどちらが分子ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "対数の中は [A⁻] ÷ [HA]、つまり共役塩基の量を弱酸の量で割った比です。逆にすると pKa からのずれの符号が反対になります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "緩衝液がよく働く pH の範囲は？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "おおむね pKa ± 1 の範囲です。目標の pH に近い pKa をもつ弱酸を選ぶと、緩衝作用が強くなります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "滴定のデータをグラフにして当量点を求められますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "このページは pH と緩衝液の計算用です。滴定で測った pH のデータを滴定曲線にし、微分曲線で当量点を求めたり pKa を推定したりするには、BOOTH の滴定曲線ツールが使えます。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "トップ",
+     "item": "https://qwert1006.github.io/labnote-chem-tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "pH・緩衝液の計算",
+     "item": "https://qwert1006.github.io/labnote-chem-tools/tools/ph-buffer.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">ラボノート<small>化学実験の無料計算ツール</small></a>
+  <nav class="site" aria-label="メインメニュー">
+      <a href="../index.html">トップ</a>
+      <a href="../tools/sigfig.html">有効数字</a>
+      <a href="../tools/molarity.html">モル濃度・希釈</a>
+      <a href="../tools/regression.html">簡易検量線</a>
+      <a href="../tools/error-propagation.html">誤差伝播</a>
+      <a href="../tools/outlier.html">外れ値検定</a>
+      <a href="../tools/ph-buffer.html" aria-current="page">pH・緩衝液</a>
+      <a href="../about.html">このサイトについて</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+<p class="crumbs"><a href="../index.html">トップ</a> ＞ pH・緩衝液の計算</p>
+<h1>pH・緩衝液の計算</h1>
+<p class="lead">強酸・強塩基の pH、弱酸の pH、緩衝液の pH（Henderson-Hasselbalch 式）、目標の pH にするための緩衝液の混合比を計算します。25 ℃（Kw ＝ 1.0×10⁻¹⁴）として計算し、全角数字や 1.0e-3 のような指数表記も入力できます。</p>
+
+<section class="card">
+  <h2 style="margin-top:.2em">① 強酸・強塩基の pH</h2>
+  <p class="formula">強酸：pH ＝ −log₁₀[H⁺]　　強塩基：pH ＝ 14 ＋ log₁₀[OH⁻]（1価、完全に電離）</p>
+  <div class="radios">
+    <label><input type="radio" name="s_kind" value="acid" checked> 強酸（HCl、HNO₃ など）</label>
+    <label><input type="radio" name="s_kind" value="base"> 強塩基（NaOH、KOH など）</label>
+  </div>
+  <div class="row">
+    <div><label for="s_c">濃度 C [mol/L]</label><input type="text" id="s_c" inputmode="decimal" value="0.010"></div>
+  </div>
+  <p><button class="btn" id="s_go" type="button">計算する</button></p>
+  <div id="s_err" class="msg err" hidden></div>
+  <div id="s_out" class="result" hidden>
+    <div>pH</div><div class="big" id="s_res"></div>
+    <dl>
+      <dt>[H⁺]</dt><dd id="s_h"></dd>
+      <dt>[OH⁻]</dt><dd id="s_oh"></dd>
+      <dt>pOH</dt><dd id="s_poh"></dd>
+      <dt>簡単な計算</dt><dd id="s_simple"></dd>
+    </dl>
+  </div>
+  <div id="s_warn" class="msg warn" hidden></div>
+  <p class="note">水の電離も考えた式で計算しています。濃度が 10⁻⁶ mol/L 程度より濃ければ、簡単な計算と同じ結果になります。</p>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:.2em">② 弱酸の pH</h2>
+  <p class="formula">HA ⇌ H⁺ ＋ A⁻　　Ka ＝ [H⁺][A⁻] ÷ [HA]　　pKa ＝ −log₁₀Ka</p>
+  <div class="row">
+    <div><label for="w_c">弱酸の濃度 C [mol/L]</label><input type="text" id="w_c" inputmode="decimal" value="0.10"></div>
+    <div><label for="w_pka">pKa</label><div class="unit"><input type="text" id="w_pka" inputmode="decimal" value="4.76"><select id="w_pre" aria-label="よく使う弱酸から選ぶ">
+      <option value="">よく使う弱酸から選ぶ</option>
+      <option value="3.75">ギ酸 3.75</option>
+      <option value="4.20">安息香酸 4.20</option>
+      <option value="4.76">酢酸 4.76</option>
+      <option value="2.15">リン酸（pKa₁）2.15</option>
+      <option value="6.35">炭酸（pKa₁）6.35</option>
+    </select></div></div>
+  </div>
+  <p><button class="btn" id="w_go" type="button">計算する</button></p>
+  <div id="w_err" class="msg err" hidden></div>
+  <div id="w_out" class="result" hidden>
+    <div>pH</div><div class="big" id="w_res"></div>
+    <dl>
+      <dt>[H⁺]</dt><dd id="w_h"></dd>
+      <dt>Ka</dt><dd id="w_ka"></dd>
+      <dt>電離度</dt><dd id="w_diss"></dd>
+      <dt>近似式 [H⁺] ≈ √(Ka·C)</dt><dd id="w_approx"></dd>
+      <dt>二次方程式（HA の減少を考える）</dt><dd id="w_quad"></dd>
+    </dl>
+  </div>
+  <div id="w_warn" class="msg warn" hidden></div>
+  <p class="note">このツールの結果は、平衡と電荷収支から導いた三次方程式を解いた値です。よく使う弱酸の pKa は 25 ℃ の代表的な値で、資料によって少し違うことがあります。実験書や授業で使う値が決まっていれば、その値を入力してください。リン酸や炭酸のような多価の酸は、第1段の電離だけを考えた目安です。</p>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:.2em">③ 緩衝液の pH（Henderson-Hasselbalch 式）</h2>
+  <p class="formula">pH ＝ pKa ＋ log₁₀（[A⁻] ÷ [HA]）</p>
+  <div class="radios">
+    <label><input type="radio" name="b_mode" value="ratio" checked> 濃度（または物質量）の比から</label>
+    <label><input type="radio" name="b_mode" value="mix"> 2つの溶液を混ぜた場合</label>
+  </div>
+  <div class="row">
+    <div><label for="b_pka">弱酸の pKa</label><input type="text" id="b_pka" inputmode="decimal" value="4.76"></div>
+  </div>
+  <div class="row" id="b_ratio_box">
+    <div><label for="b_ha">弱酸 HA の濃度 [mol/L]（物質量でも可）</label><input type="text" id="b_ha" inputmode="decimal" value="0.10"></div>
+    <div><label for="b_a">共役塩基 A⁻ の濃度 [mol/L]（物質量でも可）</label><input type="text" id="b_a" inputmode="decimal" value="0.10"></div>
+  </div>
+  <div id="b_mix_box" hidden>
+    <div class="row">
+      <div><label for="b_cha">HA 溶液の濃度 [mol/L]</label><input type="text" id="b_cha" inputmode="decimal" value="0.10"></div>
+      <div><label for="b_vha">HA 溶液の体積 [mL]</label><input type="text" id="b_vha" inputmode="decimal" value="50"></div>
+    </div>
+    <div class="row">
+      <div><label for="b_ca">A⁻ 溶液の濃度 [mol/L]</label><input type="text" id="b_ca" inputmode="decimal" value="0.10"></div>
+      <div><label for="b_va">A⁻ 溶液の体積 [mL]</label><input type="text" id="b_va" inputmode="decimal" value="100"></div>
+    </div>
+  </div>
+  <p><button class="btn" id="b_go" type="button">計算する</button></p>
+  <div id="b_err" class="msg err" hidden></div>
+  <div id="b_out" class="result" hidden>
+    <div>緩衝液の pH</div><div class="big" id="b_res"></div>
+    <dl>
+      <dt>[A⁻] ÷ [HA]</dt><dd id="b_ratio"></dd>
+      <dt id="b_n_label">入力した量</dt><dd id="b_n"></dd>
+    </dl>
+  </div>
+  <div id="b_warn" class="msg warn" hidden></div>
+  <p class="note">濃度の代わりに物質量（mol や mmol）を入れても、比が同じなら同じ pH になります。体積の単位はそろえてください。</p>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:.2em">④ 目標の pH にする緩衝液の混合比</h2>
+  <p class="formula">[A⁻] ÷ [HA] ＝ 10<sup>(pH − pKa)</sup></p>
+  <div class="row">
+    <div><label for="r_pka">弱酸の pKa</label><input type="text" id="r_pka" inputmode="decimal" value="4.76"></div>
+    <div><label for="r_ph">目標の pH</label><input type="text" id="r_ph" inputmode="decimal" value="5.00"></div>
+  </div>
+  <div class="row">
+    <div><label for="r_total">全濃度 [HA] ＋ [A⁻] [mol/L]（任意）</label><input type="text" id="r_total" inputmode="decimal" value="0.10"></div>
+    <div><label for="r_vol">作る体積 [mL]（任意）</label><input type="text" id="r_vol" inputmode="decimal" value="500"></div>
+  </div>
+  <p><button class="btn" id="r_go" type="button">計算する</button></p>
+  <div id="r_err" class="msg err" hidden></div>
+  <div id="r_out" class="result" hidden>
+    <div>[A⁻] ÷ [HA]</div><div class="big" id="r_res"></div>
+    <dl>
+      <dt>HA と A⁻ の割合</dt><dd id="r_frac"></dd>
+      <dt id="r_c_label">必要な濃度</dt><dd id="r_c"></dd>
+      <dt id="r_n_label">必要な物質量</dt><dd id="r_n"></dd>
+    </dl>
+  </div>
+  <div id="r_warn" class="msg warn" hidden></div>
+</section>
+
+<h2>使い方</h2>
+<ol>
+  <li>知りたい計算の欄に値を入れ、「計算する」を押します。①では強酸か強塩基かを選びます。</li>
+  <li>②では、弱酸の濃度と pKa を入れます。よく使う弱酸は右のリストから選べます。</li>
+  <li>③では、弱酸 HA とその塩（共役塩基 A⁻）の量の比から緩衝液の pH を求めます。2つの溶液を混ぜる場合は「2つの溶液を混ぜた場合」を選び、それぞれの濃度と体積を入れます。</li>
+  <li>④では、作りたい pH と pKa を入れると、必要な [A⁻] ÷ [HA] の比が出ます。全濃度と体積を入れると、それぞれの濃度と物質量も出ます。</li>
+</ol>
+
+<h2>計算式</h2>
+<h3>強酸・強塩基</h3>
+<p>1価の強酸は水中で完全に電離するので、[H⁺] ＝ C として pH ＝ −log₁₀C と計算するのが基本です。ただし濃度が非常に薄いと、水自身が電離して出す H⁺（[H⁺][OH⁻] ＝ Kw ＝ 1.0×10⁻¹⁴）が無視できません。このツールでは、電荷のつり合いから導かれる次の式で [H⁺] を求めています。</p>
+<div class="formula">
+強酸：[H⁺] ＝ { C ＋ √(C² ＋ 4Kw) } ÷ 2<br>
+強塩基：[OH⁻] ＝ { C ＋ √(C² ＋ 4Kw) } ÷ 2、　pH ＝ 14 − pOH
+</div>
+<p>たとえば 1.0×10⁻⁸ mol/L の塩酸は、簡単な計算では pH ＝ 8 となりアルカリ性になってしまいますが、水の電離を考えると pH ＝ 6.98 で、わずかに酸性です。</p>
+
+<h3>弱酸</h3>
+<p>弱酸は一部しか電離しないので、平衡定数 Ka を使います。教科書では [H⁺] ≈ √(Ka·C) という近似式がよく使われますが、これは「電離しても HA の濃度がほとんど減らない」「水の電離を無視できる」ときの近似です。このツールでは、次の三次方程式を解いて、これらの近似をしない値を出しています。</p>
+<div class="formula">
+[H⁺]³ ＋ Ka[H⁺]² − (Ka·C ＋ Kw)[H⁺] − Ka·Kw ＝ 0
+</div>
+<p>比べられるように、近似式 √(Ka·C) の値と、HA の減少だけを考えた二次方程式の値も表示します。</p>
+
+<h3>緩衝液（Henderson-Hasselbalch 式）</h3>
+<p>弱酸 HA とその共役塩基 A⁻（たとえば酢酸と酢酸ナトリウム）を混ぜた溶液は、酸や塩基を少し加えても pH があまり変わりません。これを緩衝液といい、pH は次の式で見積もれます。</p>
+<div class="formula">
+pH ＝ pKa ＋ log₁₀（[A⁻] ÷ [HA]）
+</div>
+<p>同じ体積の溶液に溶けているので、濃度の比は物質量の比と同じです。[A⁻] ＝ [HA] のとき pH ＝ pKa になり、A⁻ が HA の10倍なら pH ＝ pKa ＋ 1 になります。緩衝作用がよく働くのは、おおむね pKa ± 1 の範囲です。</p>
+
+<h3>計算例</h3>
+<p>酢酸（pKa ＝ 4.76）0.10 mol/L と酢酸ナトリウム 0.20 mol/L を含む緩衝液の pH。</p>
+<div class="formula">
+pH ＝ 4.76 ＋ log₁₀(0.20 ÷ 0.10) ＝ 4.76 ＋ log₁₀2 ＝ 4.76 ＋ 0.301 ＝ 5.06
+</div>
+<p>酢酸の緩衝液で pH 5.00 にしたいとき、必要な比と、全濃度 0.10 mol/L で 500 mL 作る場合の量。</p>
+<div class="formula">
+[A⁻] ÷ [HA] ＝ 10<sup>(5.00 − 4.76)</sup> ＝ 10<sup>0.24</sup> ＝ 1.738<br>
+[A⁻] ＝ 0.10 × 1.738 ÷ (1 ＋ 1.738) ＝ 0.0635 mol/L、　[HA] ＝ 0.10 − 0.0635 ＝ 0.0365 mol/L<br>
+500 mL では、A⁻ が 0.0317 mol、HA が 0.0183 mol
+</div>
+
+<h2>よくある間違い</h2>
+<ul>
+  <li><strong>薄い強酸で水の電離を無視する</strong>：10⁻⁷ mol/L 付近より薄い酸では、pH が 7 を超えることはありません。水の電離を考えた計算が必要です。</li>
+  <li><strong>弱酸に強酸の式を使う</strong>：酢酸のような弱酸は一部しか電離しないので、pH ＝ −log₁₀C では計算できません。pKa（Ka）が必要です。</li>
+  <li><strong>比を逆にする</strong>：Henderson-Hasselbalch 式の対数の中は [A⁻] ÷ [HA]（共役塩基 ÷ 弱酸）です。逆にすると、pKa からのずれの符号が逆になります。</li>
+  <li><strong>濃度と物質量を混ぜる</strong>：比を取るときは、両方を濃度にするか、両方を物質量にそろえます。</li>
+  <li><strong>緩衝液に強酸・強塩基を加えたときの pH</strong>：加えた H⁺ や OH⁻ の分だけ HA と A⁻ の物質量が変わるので、反応後の物質量で比を計算します（このツールでは自動では計算しません）。</li>
+  <li><strong>pH の有効数字</strong>：pH は対数なので、濃度の有効数字は pH の小数点以下の桁数に対応します。たとえば濃度が有効数字2桁なら、pH は小数第2位までが目安です。</li>
+  <li><strong>温度と活量</strong>：Kw や pKa は温度で変わり、濃い溶液では活量の影響もあります。このツールは 25 ℃ の理想的な溶液としての計算です。</li>
+</ul>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+  <dt><strong>薄い塩酸の pH が 7 より大きくならないのはなぜですか？</strong></dt>
+  <dd>水自身が電離して H⁺ を出すため、酸をいくら薄めても pH は 7 に近づくだけで 7 を超えません。このツールは水の電離（Kw ＝ 1.0×10⁻¹⁴）を考えた式で計算します。</dd>
+  <dt><strong>弱酸の pH はなぜ −log₁₀C で計算できないのですか？</strong></dt>
+  <dd>弱酸は一部しか電離しないため、電離している H⁺ の濃度は酸の濃度 C より小さくなります。pKa（Ka）と濃度から平衡を考えて計算します。</dd>
+  <dt><strong>Henderson-Hasselbalch 式の比はどちらが分子ですか？</strong></dt>
+  <dd>対数の中は [A⁻] ÷ [HA]、つまり共役塩基の量を弱酸の量で割った比です。逆にすると pKa からのずれの符号が反対になります。</dd>
+  <dt><strong>緩衝液がよく働く pH の範囲は？</strong></dt>
+  <dd>おおむね pKa ± 1 の範囲です。目標の pH に近い pKa をもつ弱酸を選ぶと、緩衝作用が強くなります。</dd>
+  <dt><strong>滴定のデータをグラフにして当量点を求められますか？</strong></dt>
+  <dd>このページは pH と緩衝液の計算用です。滴定で測った pH のデータを滴定曲線にし、微分曲線で当量点を求めたり pKa を推定したりするには、BOOTH の滴定曲線ツールが使えます。</dd>
+</dl>
+
+<section class="card">
+  <h2 style="margin-top:.2em">関連する無料ツール</h2>
+  <ul>
+    <li><a href="../tools/molarity.html">モル濃度・希釈かんたん計算</a>：緩衝液に使う酸や塩の溶液の濃度、希釈の計算</li>
+    <li><a href="../tools/sigfig.html">有効数字の丸め・四則演算</a>：計算結果の桁のそろえ方</li>
+    <li><a href="../tools/error-propagation.html">誤差伝播 簡易計算</a>：濃度の誤差が計算結果に与える影響</li>
+  </ul>
+</section>
+
+<section class="card booth">
+  <h2 style="margin-top:.2em">滴定の実験で、pH の変化を曲線で見たいときは</h2>
+  <p>酸・塩基の滴定で測った pH のデータをグラフにし、当量点や pKa を読み取りたいときは、<a href="https://booth.pm/ja/items/9390232" rel="noopener">滴定曲線ツール</a>（980円）が使えます。滴下量と pH のデータを入れると、滴定曲線と1次・2次微分の曲線を描いて当量点を検出し、半当量点から pKa を推定します。グラフは PNG で保存できます。検量線・誤差統計のツールとまとめた <a href="https://booth.pm/ja/items/9401296" rel="noopener">実験レポート3点セット</a>（1,480円）もあります。</p>
+</section>
+
+<section class="card booth" id="booth">
+  <h2 style="margin-top:.2em">レポート作成をもっと楽に：BOOTH の実験ツール</h2>
+  <p>このサイトの無料ツールは、計算の確認やすばやい見積もり向けの簡易版です。レポート用のグラフ・表の作成、不確かさの計算、印刷用シートなどが必要なときは、ブラウザだけで動く BOOTH のツール（作成：ラボノート）もご覧ください。</p>
+  <ul>
+    <li><a href="https://booth.pm/ja/items/9367184" rel="noopener">検量線レポートツール</a>（980円）：回帰の標準誤差・信頼帯、未知試料の濃度と不確かさ、グラフPNG</li>
+    <li><a href="https://booth.pm/ja/items/9367962" rel="noopener">誤差・統計レポートツール</a>（980円）：誤差伝播、Q検定・Grubbs検定、2群の比較など</li>
+    <li><a href="https://booth.pm/ja/items/9390232" rel="noopener">滴定曲線ツール</a>（980円）：微分曲線による当量点の検出、pKa の推定</li>
+    <li><a href="https://booth.pm/ja/items/9401275" rel="noopener">試薬調製・希釈計算ツール</a>（980円）：試薬プリセット、段階希釈、A4 調製シート</li>
+    <li><a href="https://booth.pm/ja/items/9401296" rel="noopener">実験レポート3点セット</a>（1,480円）：検量線＋誤差・統計＋滴定曲線</li>
+    <li>無料体験版：<a href="https://booth.pm/ja/items/9377781" rel="noopener">検量線ツール 体験版</a> ／ <a href="https://booth.pm/ja/items/9377808" rel="noopener">誤差・統計ツール 体験版</a></li>
+  </ul>
+  <p class="note">リンク先は BOOTH（外部サイト）です。価格は 2026年12月時点のものです。</p>
+</section>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../index.html">トップ</a><a href="../about.html">このサイトについて</a><a href="../privacy.html">プライバシーポリシー</a><a href="https://yururururururi.booth.pm/" rel="noopener">BOOTHショップ</a>
+  <p>© ラボノート ｜ 計算結果は目安です。授業・実験書の指示を優先してください。</p>
+</div></footer>
+<script src="../assets/calc.js"></script>
+<script>
+(function(){
+  var C = LabCalc;
+  function $(id){ return document.getElementById(id); }
+  function show(el, on){ el.hidden = !on; }
+  function minus(s){ return String(s).replace(/-/g, "−"); }
+  function pH(x){ return minus(x.toFixed(2)); }
+  function sci(x){
+    if (!isFinite(x)) return "—";
+    if (x === 0) return "0";
+    var e = Math.floor(Math.log10(Math.abs(x)));
+    var m = x / Math.pow(10, e);
+    if (Math.abs(m) >= 9.9995) { m = m / 10; e += 1; }
+    if (e >= -3 && e < 4) return minus(String(Number(x.toPrecision(4))));
+    var SUP = {"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","-":"⁻"};
+    return minus(String(Number(m.toPrecision(4)))) + "×10" + String(e).split("").map(function(c){ return SUP[c]; }).join("");
+  }
+  function guard(errId, outId, warnId, fn){
+    var err = $(errId); show(err, false); show($(warnId), false);
+    try { fn(); } catch(e){ err.textContent = e.message; show(err, true); show($(outId), false); }
+  }
+  function warn(id, list){ if (list && list.length) { $(id).textContent = list.join(" "); show($(id), true); } }
+  function kind(){ return document.querySelector('input[name="s_kind"]:checked').value; }
+  function runS(){ guard("s_err", "s_out", "s_warn", function(){
+    var r = C.strongPH($("s_c").value, kind());
+    $("s_res").textContent = pH(r.pH);
+    $("s_h").textContent = sci(r.H) + " mol/L";
+    $("s_oh").textContent = sci(r.OH) + " mol/L";
+    $("s_poh").textContent = pH(r.pOH);
+    $("s_simple").textContent = (r.kind === "base" ? "pH ＝ 14 ＋ log₁₀C ＝ " : "pH ＝ −log₁₀C ＝ ") + pH(r.simple);
+    warn("s_warn", r.warn);
+    show($("s_out"), true);
+  }); }
+  function runW(){ guard("w_err", "w_out", "w_warn", function(){
+    var r = C.weakAcidPH($("w_c").value, $("w_pka").value);
+    $("w_res").textContent = pH(r.pH);
+    $("w_h").textContent = sci(r.H) + " mol/L";
+    $("w_ka").textContent = sci(r.Ka);
+    $("w_diss").textContent = (r.diss * 100 >= 0.01 ? (r.diss * 100).toFixed(2) : sci(r.diss * 100)) + " %";
+    $("w_approx").textContent = "[H⁺] ＝ " + sci(r.approx) + " → pH ＝ " + pH(r.pHapprox);
+    $("w_quad").textContent = "[H⁺] ＝ " + sci(r.quad) + " → pH ＝ " + pH(r.pHquad);
+    warn("w_warn", r.warn);
+    show($("w_out"), true);
+  }); }
+  function bmode(){ return document.querySelector('input[name="b_mode"]:checked').value; }
+  function syncB(){ var m = bmode(); show($("b_ratio_box"), m === "ratio"); show($("b_mix_box"), m === "mix"); }
+  function runB(){ guard("b_err", "b_out", "b_warn", function(){
+    var r;
+    if (bmode() === "mix") {
+      r = C.hhFromMix($("b_pka").value, $("b_cha").value, $("b_vha").value, $("b_ca").value, $("b_va").value);
+      $("b_n_label").textContent = "混合後の物質量（濃度×体積）";
+      $("b_n").textContent = "HA " + sci(r.nHA) + "、A⁻ " + sci(r.nA) + "（濃度×mL）、合計 " + sci(r.vTotal) + " mL";
+    } else {
+      r = C.hhPH($("b_pka").value, $("b_ha").value, $("b_a").value);
+      $("b_n_label").textContent = "入力した量";
+      $("b_n").textContent = "HA " + sci(r.ha) + "、A⁻ " + sci(r.a);
+    }
+    $("b_res").textContent = pH(r.pH);
+    $("b_ratio").textContent = sci(r.ratio);
+    warn("b_warn", r.warn);
+    show($("b_out"), true);
+  }); }
+  function runR(){ guard("r_err", "r_out", "r_warn", function(){
+    var r = C.hhRatio($("r_pka").value, $("r_ph").value, $("r_total").value, $("r_vol").value);
+    $("r_res").textContent = sci(r.ratio);
+    $("r_frac").textContent = "HA " + (r.fracHA * 100).toFixed(1) + " %、A⁻ " + (r.fracA * 100).toFixed(1) + " %";
+    var hasC = r.total !== undefined, hasN = r.nA !== undefined;
+    show($("r_c").previousElementSibling, hasC); show($("r_c"), hasC);
+    show($("r_n").previousElementSibling, hasN); show($("r_n"), hasN);
+    if (hasC) $("r_c").textContent = "HA " + sci(r.cHA) + " mol/L、A⁻ " + sci(r.cA) + " mol/L";
+    if (hasN) $("r_n").textContent = r.vol + " mL 中：HA " + sci(r.nHA * 1000) + " mmol、A⁻ " + sci(r.nA * 1000) + " mmol";
+    warn("r_warn", r.warn);
+    show($("r_out"), true);
+  }); }
+  $("s_go").addEventListener("click", runS);
+  $("w_go").addEventListener("click", runW);
+  $("b_go").addEventListener("click", runB);
+  $("r_go").addEventListener("click", runR);
+  document.querySelectorAll('input[name="s_kind"]').forEach(function(el){ el.addEventListener("change", runS); });
+  document.querySelectorAll('input[name="b_mode"]').forEach(function(el){ el.addEventListener("change", function(){ syncB(); show($("b_out"), false); show($("b_warn"), false); show($("b_err"), false); }); });
+  $("w_pre").addEventListener("change", function(){ if (this.value) { $("w_pka").value = this.value; runW(); } });
+  [["s_go", runS, ["s_c"]],["w_go", runW, ["w_c","w_pka"]],["b_go", runB, ["b_pka","b_ha","b_a","b_cha","b_vha","b_ca","b_va"]],["r_go", runR, ["r_pka","r_ph","r_total","r_vol"]]].forEach(function(g){
+    g[2].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if (e.key === "Enter") g[1](); }); });
+  });
+  syncB(); runS(); runW(); runB(); runR();
+})();
+</script>
+</body>
+</html>
