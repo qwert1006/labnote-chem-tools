@@ -16,6 +16,87 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "有効数字の丸め・四則演算",
+   "url": "https://qwert1006.github.io/labnote-chem-tools/tools/sigfig.html",
+   "inLanguage": "ja",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Web browser",
+   "browserRequirements": "JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "ラボノート"
+   },
+   "description": "数値の有効数字の桁数を数え、指定した桁数で四捨五入し、四則演算の結果を有効数字のルールで丸める無料ツール。"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "0.00120 の有効数字は何桁ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "3桁です。小数の先頭に並ぶ 0 は小数点の位置を示すだけで数えないので、1、2、末尾の 0 の3桁になります。末尾の 0 は、小数点以下にあれば有効です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "1200 のような整数の末尾の 0 は有効数字ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "小数点のない整数の末尾の 0 は、有効かどうかが決まりません。1200 は 2〜4桁の可能性があります。あいまいさをなくすには、1.2×10³（2桁）、1.20×10³（3桁）のように指数表記で書きます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "足し算と掛け算で、有効数字の処理はどう違いますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "足し算・引き算では、小数点以下の桁数が最も少ない値に合わせて、答えの小数点以下の桁数を決めます。掛け算・割り算では、有効数字の桁数が最も少ない値に合わせて、答えの有効数字の桁数を決めます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "四捨五入で、ちょうど 5 のときはどう丸めますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "このツールは、残す桁のすぐ下の桁が 5 以上なら切り上げます（ちょうど 5 のときも切り上げ）。たとえば 2.675 を小数点以下2桁にすると 2.68 です。授業や実験書で偶数丸めなどが指定されている場合は、そちらに従ってください。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "トップ",
+     "item": "https://qwert1006.github.io/labnote-chem-tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "有効数字の丸め・四則演算",
+     "item": "https://qwert1006.github.io/labnote-chem-tools/tools/sigfig.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -105,6 +186,18 @@
   <li>電卓に表示された桁をすべて書いてしまう。測定値の精度以上の桁は意味がありません。</li>
 </ul>
 <p class="note">授業や実験書で独自のルール（偶数丸めなど）が示されている場合は、そちらに従ってください。</p>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+  <dt><strong>0.00120 の有効数字は何桁ですか？</strong></dt>
+  <dd>3桁です。小数の先頭に並ぶ 0 は小数点の位置を示すだけで数えないので、1、2、末尾の 0 の3桁になります。末尾の 0 は、小数点以下にあれば有効です。</dd>
+  <dt><strong>1200 のような整数の末尾の 0 は有効数字ですか？</strong></dt>
+  <dd>小数点のない整数の末尾の 0 は、有効かどうかが決まりません。1200 は 2〜4桁の可能性があります。あいまいさをなくすには、1.2×10³（2桁）、1.20×10³（3桁）のように指数表記で書きます。</dd>
+  <dt><strong>足し算と掛け算で、有効数字の処理はどう違いますか？</strong></dt>
+  <dd>足し算・引き算では、小数点以下の桁数が最も少ない値に合わせて、答えの小数点以下の桁数を決めます。掛け算・割り算では、有効数字の桁数が最も少ない値に合わせて、答えの有効数字の桁数を決めます。</dd>
+  <dt><strong>四捨五入で、ちょうど 5 のときはどう丸めますか？</strong></dt>
+  <dd>このツールは、残す桁のすぐ下の桁が 5 以上なら切り上げます（ちょうど 5 のときも切り上げ）。たとえば 2.675 を小数点以下2桁にすると 2.68 です。授業や実験書で偶数丸めなどが指定されている場合は、そちらに従ってください。</dd>
+</dl>
 
 <section class="card booth">
   <h2 style="margin-top:.2em">不確かさを含めて丸めたいときは</h2>

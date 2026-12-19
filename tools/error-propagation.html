@@ -16,6 +16,87 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "誤差伝播 簡易計算",
+   "url": "https://qwert1006.github.io/labnote-chem-tools/tools/error-propagation.html",
+   "inLanguage": "ja",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Web browser",
+   "browserRequirements": "JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "ラボノート"
+   },
+   "description": "測定値の不確かさが計算結果に伝わる大きさ（誤差伝播）を、和・差、積・商、べき乗について計算し、絶対不確かさと相対不確かさを表示する無料ツール。"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "和・差と積・商で、不確かさの計算の仕方が違うのはなぜですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "和・差では、結果のずれが各項のずれをそのまま足し引きしたものになるので、絶対不確かさの二乗和で合成します。積・商では、結果のずれが各項の相対的なずれの足し合わせになるので、相対不確かさの二乗和で合成します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "不確かさを単純に足し合わせてはいけないのですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "単純な和（絶対値の和）は「最悪の場合」の見積もりで、誤差が互いに独立なら大きく見積もりすぎになります。このツールは、各測定値が互いに独立と仮定し、二乗和平方根で合成します。授業や実験書で最大誤差による見積もりが指定されている場合は、そちらに従ってください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "平方根や逆数の不確かさは計算できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "できます。「べき乗（y ＝ xⁿ）」を選び、平方根 √x は n ＝ 0.5、逆数 1/x は n ＝ −1 とします。べき乗では、相対不確かさ u(y)/|y| ＝ |n| × u(x)/|x| で計算します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "結果の不確かさは何桁で書けばよいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不確かさは通常 1〜2 桁に丸め、結果はその桁に合わせて書きます。たとえば計算例の y ＝ 4.07 ± 0.04 のように書きます。このツールは丸める前の値を表示するので、レポートに書くときは桁を整えてください。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "トップ",
+     "item": "https://qwert1006.github.io/labnote-chem-tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "誤差伝播 簡易計算",
+     "item": "https://qwert1006.github.io/labnote-chem-tools/tools/error-propagation.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -125,6 +206,18 @@ u(y) ＝ √(0.02² ＋ 0.02² ＋ 0.03²) ＝ √0.0017 ＝ 0.0412<br>
   <li>標準偏差と、目盛の最小単位などから見積もった不確かさを混ぜてしまう。入れる不確かさは同じ種類（標準不確かさなど）にそろえます。</li>
 </ul>
 <p class="note">授業や実験書で、最大誤差（絶対値の和）による見積もりが指定されている場合は、そちらに従ってください。</p>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+  <dt><strong>和・差と積・商で、不確かさの計算の仕方が違うのはなぜですか？</strong></dt>
+  <dd>和・差では、結果のずれが各項のずれをそのまま足し引きしたものになるので、絶対不確かさの二乗和で合成します。積・商では、結果のずれが各項の相対的なずれの足し合わせになるので、相対不確かさの二乗和で合成します。</dd>
+  <dt><strong>不確かさを単純に足し合わせてはいけないのですか？</strong></dt>
+  <dd>単純な和（絶対値の和）は「最悪の場合」の見積もりで、誤差が互いに独立なら大きく見積もりすぎになります。このツールは、各測定値が互いに独立と仮定し、二乗和平方根で合成します。授業や実験書で最大誤差による見積もりが指定されている場合は、そちらに従ってください。</dd>
+  <dt><strong>平方根や逆数の不確かさは計算できますか？</strong></dt>
+  <dd>できます。「べき乗（y ＝ xⁿ）」を選び、平方根 √x は n ＝ 0.5、逆数 1/x は n ＝ −1 とします。べき乗では、相対不確かさ u(y)/|y| ＝ |n| × u(x)/|x| で計算します。</dd>
+  <dt><strong>結果の不確かさは何桁で書けばよいですか？</strong></dt>
+  <dd>不確かさは通常 1〜2 桁に丸め、結果はその桁に合わせて書きます。たとえば計算例の y ＝ 4.07 ± 0.04 のように書きます。このツールは丸める前の値を表示するので、レポートに書くときは桁を整えてください。</dd>
+</dl>
 
 <section class="card booth">
   <h2 style="margin-top:.2em">任意の式で誤差伝播を計算したいときは</h2>

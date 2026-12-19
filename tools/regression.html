@@ -16,6 +16,87 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "簡易検量線（直線回帰）",
+   "url": "https://qwert1006.github.io/labnote-chem-tools/tools/regression.html",
+   "inLanguage": "ja",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Web browser",
+   "browserRequirements": "JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "ラボノート"
+   },
+   "description": "濃度と吸光度などのデータから、最小二乗法による回帰直線、相関係数 r、決定係数 R²、グラフ、残差、予測と逆算を表示する無料の簡易検量線ツール。"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "決定係数 R² が 1 に近ければ、良い検量線といえますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "必ずしもそうとはいえません。R² が高くても、検量線が曲がっていたり、外れた点があったりすることがあります。残差の表やグラフで、残差が規則的に並んでいないか（曲がっていないか）、大きく外れた点がないかを確認します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "検量線の範囲外の濃度を求めてもよいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "検量線を作った標準試料の範囲より外まで直線を延長して濃度を求めること（外挿）は避けます。未知試料の測定値が、標準試料の範囲内にあるかを確認してください。範囲外なら、希釈するなどして範囲内で測り直します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "データは何点まで入れられますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "この簡易版は最大 10 点まで扱えます。1行に「x y」を書き、1列目が濃度（x）です。Excel からコピーした表も貼り付けられ、先頭の見出し行と、行頭が # の行は自動で無視されます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "このツールで、傾きの標準誤差や未知試料の濃度の不確かさは出ますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "この簡易版では、傾き・切片の標準誤差や未知試料の不確かさは計算しません。回帰直線、相関係数 r、決定係数 R²、グラフ、残差、予測と逆算を表示します。レポート用にそれらが必要なときは、BOOTH の検量線レポートツールが使えます。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "トップ",
+     "item": "https://qwert1006.github.io/labnote-chem-tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "簡易検量線（直線回帰）",
+     "item": "https://qwert1006.github.io/labnote-chem-tools/tools/regression.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -91,6 +172,18 @@
   <li>x と y を逆にして貼り付けてしまう。1列目が濃度（x）です。</li>
   <li>空試験（ブランク）の値を引き忘れている。</li>
 </ul>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+  <dt><strong>決定係数 R² が 1 に近ければ、良い検量線といえますか？</strong></dt>
+  <dd>必ずしもそうとはいえません。R² が高くても、検量線が曲がっていたり、外れた点があったりすることがあります。残差の表やグラフで、残差が規則的に並んでいないか（曲がっていないか）、大きく外れた点がないかを確認します。</dd>
+  <dt><strong>検量線の範囲外の濃度を求めてもよいですか？</strong></dt>
+  <dd>検量線を作った標準試料の範囲より外まで直線を延長して濃度を求めること（外挿）は避けます。未知試料の測定値が、標準試料の範囲内にあるかを確認してください。範囲外なら、希釈するなどして範囲内で測り直します。</dd>
+  <dt><strong>データは何点まで入れられますか？</strong></dt>
+  <dd>この簡易版は最大 10 点まで扱えます。1行に「x y」を書き、1列目が濃度（x）です。Excel からコピーした表も貼り付けられ、先頭の見出し行と、行頭が # の行は自動で無視されます。</dd>
+  <dt><strong>このツールで、傾きの標準誤差や未知試料の濃度の不確かさは出ますか？</strong></dt>
+  <dd>この簡易版では、傾き・切片の標準誤差や未知試料の不確かさは計算しません。回帰直線、相関係数 r、決定係数 R²、グラフ、残差、予測と逆算を表示します。レポート用にそれらが必要なときは、BOOTH の検量線レポートツールが使えます。</dd>
+</dl>
 
 <section class="card booth">
   <h2 style="margin-top:.2em">レポート用の検量線を仕上げたいときは</h2>

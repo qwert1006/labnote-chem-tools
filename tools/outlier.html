@@ -16,6 +16,87 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "外れ値検定（Dixon Q検定・Grubbs検定）",
+   "url": "https://qwert1006.github.io/labnote-chem-tools/tools/outlier.html",
+   "inLanguage": "ja",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Web browser",
+   "browserRequirements": "JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "ラボノート"
+   },
+   "description": "繰り返し測定のデータに外れ値があるかを、Dixon の Q 検定（n＝3〜10）と Grubbs 検定（n＝3〜20）で判定する無料ツール。"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Dixon の Q 検定と Grubbs 検定は、どちらを使えばよいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "授業や実験書で検定方法が指定されている場合は、そちらに従ってください。指定がなければ、データ数が少ないとき（3〜10 程度）は Dixon の Q 検定が学生実験でよく使われ、データ数が多いときは Grubbs 検定も使えます。2つの検定で判定が食い違うこともあります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "外れ値と判定された値は、捨ててもよいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "外れ値と判定されても、それだけで捨ててよいわけではありません。記録ミスや操作ミスなど、原因を確かめてから扱います。判断の過程をレポートに書くとよいでしょう。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "外れ値検定の信頼水準は、何 % にすればよいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "学生実験では 95% がよく使われます。信頼水準を変えると判定が変わることがあるので、どの信頼水準で検定したかを明記してください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "外れ値が2つ以上あるときも判定できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "どちらの検定も、1つの外れ値を検出するための検定です。外れ値が2つ以上あると、互いの影響で検出できないことがあります。また、データ数が少ないほど、外れ値かどうかの判断は不確かになります。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "トップ",
+     "item": "https://qwert1006.github.io/labnote-chem-tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "外れ値検定",
+     "item": "https://qwert1006.github.io/labnote-chem-tools/tools/outlier.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -163,6 +244,18 @@ G ＝ (12.52 − 12.3417) ÷ 0.0906 ＝ 1.967 ＞ 1.8871（n ＝ 6、95%）→ �
   <li>信頼水準を変えると判定が変わることがあります。どの信頼水準で検定したかを明記してください。</li>
   <li>データ数が少ないほど、外れ値かどうかの判断は不確かになります。</li>
 </ul>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+  <dt><strong>Dixon の Q 検定と Grubbs 検定は、どちらを使えばよいですか？</strong></dt>
+  <dd>授業や実験書で検定方法が指定されている場合は、そちらに従ってください。指定がなければ、データ数が少ないとき（3〜10 程度）は Dixon の Q 検定が学生実験でよく使われ、データ数が多いときは Grubbs 検定も使えます。2つの検定で判定が食い違うこともあります。</dd>
+  <dt><strong>外れ値と判定された値は、捨ててもよいですか？</strong></dt>
+  <dd>外れ値と判定されても、それだけで捨ててよいわけではありません。記録ミスや操作ミスなど、原因を確かめてから扱います。判断の過程をレポートに書くとよいでしょう。</dd>
+  <dt><strong>外れ値検定の信頼水準は、何 % にすればよいですか？</strong></dt>
+  <dd>学生実験では 95% がよく使われます。信頼水準を変えると判定が変わることがあるので、どの信頼水準で検定したかを明記してください。</dd>
+  <dt><strong>外れ値が2つ以上あるときも判定できますか？</strong></dt>
+  <dd>どちらの検定も、1つの外れ値を検出するための検定です。外れ値が2つ以上あると、互いの影響で検出できないことがあります。また、データ数が少ないほど、外れ値かどうかの判断は不確かになります。</dd>
+</dl>
 
 <section class="card booth">
   <h2 style="margin-top:.2em">外れ値の処理と誤差・統計の計算をまとめて行いたいときは</h2>

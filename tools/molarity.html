@@ -16,6 +16,87 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "モル濃度・希釈かんたん計算",
+   "url": "https://qwert1006.github.io/labnote-chem-tools/tools/molarity.html",
+   "inLanguage": "ja",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Web browser",
+   "browserRequirements": "JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "ラボノート"
+   },
+   "description": "モル濃度、必要な試薬の質量、C1V1＝C2V2 による希釈、質量パーセントと密度からのモル濃度を単位換算つきで計算する無料ツール。"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "モル濃度を計算するとき、体積は mL と L のどちらを使いますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "式 c ＝ n ÷ V の V は L です。100 mL なら 0.1 L に直して計算します。このツールは体積の単位を選べば自動で L に換算するので、mL のまま入力しても構いません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "水和物のモル濃度を計算するとき、分子量はどうしますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "水和物は、結晶水を含めた式量を使います。たとえば硫酸銅(II)五水和物（CuSO₄·5H₂O）は 249.69 g/mol で、無水物の 159.61 g/mol とは違います。試薬瓶や実験書に書かれた値があるときは、その値を入れてください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "希釈するとき、溶媒はどれだけ加えればよいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "元の溶液 V₁ をメスフラスコに入れ、溶媒を標線まで加えて全体を V₂ にします。溶媒を V₁ だけ加えるのではありません。③の結果に表示される「加える溶媒の量（V₂ − V₁）」は目安で、実際には標線まで満たします。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "濃塩酸のような市販の濃い試薬のモル濃度はどう求めますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "質量パーセント w、密度 ρ [g/mL]、分子量 M [g/mol] から、c [mol/L] ＝ 10 × w × ρ ÷ M で求めます。④の欄にこれらの値を入れると計算できます。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "トップ",
+     "item": "https://qwert1006.github.io/labnote-chem-tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "モル濃度・希釈かんたん計算",
+     "item": "https://qwert1006.github.io/labnote-chem-tools/tools/molarity.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -118,6 +199,18 @@
   <li>希釈で、採取量 V₁ をメスフラスコに入れたあと、溶媒を V₁ だけ加えてしまう。正しくは標線まで満たして V₂ にします。</li>
   <li>濃度の単位（mol/L と mmol/L）や体積の単位を混ぜてしまう。</li>
 </ul>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+  <dt><strong>モル濃度を計算するとき、体積は mL と L のどちらを使いますか？</strong></dt>
+  <dd>式 c ＝ n ÷ V の V は L です。100 mL なら 0.1 L に直して計算します。このツールは体積の単位を選べば自動で L に換算するので、mL のまま入力しても構いません。</dd>
+  <dt><strong>水和物のモル濃度を計算するとき、分子量はどうしますか？</strong></dt>
+  <dd>水和物は、結晶水を含めた式量を使います。たとえば硫酸銅(II)五水和物（CuSO₄·5H₂O）は 249.69 g/mol で、無水物の 159.61 g/mol とは違います。試薬瓶や実験書に書かれた値があるときは、その値を入れてください。</dd>
+  <dt><strong>希釈するとき、溶媒はどれだけ加えればよいですか？</strong></dt>
+  <dd>元の溶液 V₁ をメスフラスコに入れ、溶媒を標線まで加えて全体を V₂ にします。溶媒を V₁ だけ加えるのではありません。③の結果に表示される「加える溶媒の量（V₂ − V₁）」は目安で、実際には標線まで満たします。</dd>
+  <dt><strong>濃塩酸のような市販の濃い試薬のモル濃度はどう求めますか？</strong></dt>
+  <dd>質量パーセント w、密度 ρ [g/mL]、分子量 M [g/mol] から、c [mol/L] ＝ 10 × w × ρ ÷ M で求めます。④の欄にこれらの値を入れると計算できます。</dd>
+</dl>
 
 <section class="card">
   <h2 style="margin-top:.2em">関連する無料ツール</h2>
