@@ -490,9 +490,92 @@
     return s;
   }
 
+  /* ---------- 吸光度と濃度（ランベルト・ベールの法則、2026-12-20 追加） ----------
+   * A ＝ ε・c・l（ε: L mol⁻¹ cm⁻¹、c: mol/L、l: cm）。透過率 T（0〜1）とは A ＝ −log₁₀T。
+   * 希釈: 測定液の濃度 × 希釈倍率。検量線 y ＝ a・c ＋ b: c ＝ (y − b) ÷ a。
+   */
+  function nnNum(x, name) {
+    var v = num(x, name);
+    if (v < 0) throw new Error(name + "は 0 以上の値にしてください。");
+    return v;
+  }
+  function blank(x) { return x == null || (typeof x !== "number" && toHalf(x).trim() === ""); }
+  function beerLambert(target, A, eps, c, l) {
+    target = target || "c";
+    var warn = [], out = { target: target };
+    if (target === "c") {
+      var a1 = nnNum(A, "吸光度 A"), e1 = posNum(eps, "モル吸光係数 ε"), l1 = posNum(l, "光路長 l");
+      out.A = a1; out.eps = e1; out.l = l1; out.c = a1 / (e1 * l1);
+    } else if (target === "A") {
+      var e2 = posNum(eps, "モル吸光係数 ε"), c2 = nnNum(c, "濃度 c"), l2 = posNum(l, "光路長 l");
+      out.eps = e2; out.c = c2; out.l = l2; out.A = e2 * c2 * l2;
+    } else if (target === "eps") {
+      var a3 = nnNum(A, "吸光度 A"), c3 = posNum(c, "濃度 c"), l3 = posNum(l, "光路長 l");
+      out.A = a3; out.c = c3; out.l = l3; out.eps = a3 / (c3 * l3);
+    } else throw new Error("求めるものを選んでください。");
+    if (out.A > 2) warn.push("吸光度が 2 を超えています。多くの分光光度計では吸光度が大きいと直線関係からずれやすく、誤差も大きくなります。試料を薄めて測り直すことを検討してください。");
+    else if (out.A > 0 && out.A < 0.05) warn.push("吸光度が 0.05 未満です。読み取りの誤差が濃度に大きく影響しやすい範囲です。");
+    out.T = Math.pow(10, -out.A); out.Tpct = out.T * 100;
+    out.warn = warn;
+    return out;
+  }
+  function transmittanceAbsorbance(mode, value) {
+    var warn = [];
+    if (mode === "T2A") {
+      var T = posNum(value, "透過率 T");
+      if (T > 1) throw new Error("透過率 T は 1 以下（100 % 以下）の値にしてください。% で入れた場合は 100 で割ってください。");
+      if (T < 0.01) warn.push("透過率が 1 % 未満（吸光度 2 超）です。測定の誤差が大きくなりやすい範囲です。");
+      return { mode: mode, T: T, Tpct: T * 100, A: -Math.log10(T), warn: warn };
+    } else if (mode === "pct2A") {
+      var pct = posNum(value, "透過率 %T");
+      if (pct > 100) throw new Error("透過率 %T は 100 % 以下の値にしてください。");
+      if (pct < 1) warn.push("透過率が 1 % 未満（吸光度 2 超）です。測定の誤差が大きくなりやすい範囲です。");
+      return { mode: mode, T: pct / 100, Tpct: pct, A: -Math.log10(pct / 100), warn: warn };
+    } else if (mode === "A2T") {
+      var A = nnNum(value, "吸光度 A");
+      if (A > 2) warn.push("吸光度が 2 を超えています（透過率 1 % 未満）。測定の誤差が大きくなりやすい範囲です。");
+      var t = Math.pow(10, -A);
+      return { mode: mode, A: A, T: t, Tpct: t * 100, warn: warn };
+    }
+    throw new Error("変換の向きを選んでください。");
+  }
+  function dilutionFactorOf(factor, vSample, vFinal) {
+    if (!blank(factor)) {
+      var f = posNum(factor, "希釈倍率");
+      if (f < 1) throw new Error("希釈倍率は 1 以上にしてください（薄めていない場合は 1）。");
+      return { factor: f, how: "倍率" };
+    }
+    if (blank(vSample) && blank(vFinal)) return { factor: 1, how: "希釈なし" };
+    var vs = posNum(vSample, "試料の体積"), vf = posNum(vFinal, "希釈後の体積");
+    if (vf < vs) throw new Error("希釈後の体積は、試料の体積以上にしてください。");
+    return { factor: vf / vs, how: "体積", vSample: vs, vFinal: vf };
+  }
+  function concOriginal(cMeas, mw, factor, vSample, vFinal) {
+    var cm = nnNum(cMeas, "測定液の濃度");
+    var d = dilutionFactorOf(factor, vSample, vFinal);
+    var out = { cMeas: cm, factor: d.factor, how: d.how, cOrig: cm * d.factor, warn: [] };
+    if (!blank(mw)) { var m = posNum(mw, "モル質量"); out.mw = m; out.massConc = out.cOrig * m; }
+    return out;
+  }
+  function absorbanceToConc(A, eps, l, factor, vSample, vFinal, mw) {
+    var r = beerLambert("c", A, eps, null, l);
+    var o = concOriginal(r.c, mw, factor, vSample, vFinal);
+    return { A: r.A, eps: r.eps, l: r.l, cMeas: r.c, factor: o.factor, how: o.how, cOrig: o.cOrig, mw: o.mw, massConc: o.massConc, T: r.T, Tpct: r.Tpct, warn: r.warn };
+  }
+  function calibConc(y, a, b, factor, vSample, vFinal) {
+    var yy = num(y, "測定値 y（吸光度など）"), aa = num(a, "傾き a"), bb = blank(b) ? 0 : num(b, "切片 b");
+    if (aa === 0) throw new Error("傾き a は 0 以外にしてください。");
+    var c = (yy - bb) / aa;
+    var warn = [];
+    if (c < 0) warn.push("求めた濃度が負になりました。傾き・切片の符号や、検量線の式（y ＝ a・c ＋ b）を確かめてください。");
+    var d = dilutionFactorOf(factor, vSample, vFinal);
+    return { y: yy, a: aa, b: bb, cMeas: c, factor: d.factor, how: d.how, cOrig: c * d.factor, warn: warn };
+  }
+
   return { toHalf: toHalf, parseDec: parseDec, roundSig: roundSig, roundDec: roundDec, calcSig: calcSig,
     molarityFromMass: molarityFromMass, massForMolarity: massForMolarity, molarityFromWeightPercent: molarityFromWeightPercent, dilution: dilution,
     parsePairs: parsePairs, linreg: linreg, fmtSig: fmtSig, fmtNum: fmtNum,
     errorProp: errorProp, parseList: parseList, basicStats: basicStats, dixonQ: dixonQ, grubbsTest: grubbsTest, QTAB: QTAB, GTAB: GTAB,
+    beerLambert: beerLambert, transmittanceAbsorbance: transmittanceAbsorbance, absorbanceToConc: absorbanceToConc, concOriginal: concOriginal, calibConc: calibConc,
     strongPH: strongPH, weakAcidPH: weakAcidPH, hhPH: hhPH, hhFromMix: hhFromMix, hhRatio: hhRatio, KW: KW };
 });
