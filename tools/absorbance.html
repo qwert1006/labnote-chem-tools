@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吸光度から濃度の計算（ランベルト・ベールの法則・透過率）（無料）｜ラボノート 化学実験の無料計算ツール</title>
+<meta name="description" content="吸光度から溶液の濃度を計算できる無料ツール。ランベルト・ベールの法則 A＝ε・c・l で濃度・吸光度・モル吸光係数を求め、透過率と吸光度の変換、希釈した試料のもとの濃度、検量線の式からの濃度も計算できます。">
+<meta name="author" content="ラボノート">
+<meta property="og:type" content="website">
+<meta property="og:title" content="吸光度から濃度の計算（ランベルト・ベールの法則・透過率）（無料）｜ラボノート 化学実験の無料計算ツール">
+<meta property="og:description" content="吸光度から溶液の濃度を計算できる無料ツール。ランベルト・ベールの法則 A＝ε・c・l で濃度・吸光度・モル吸光係数を求め、透過率と吸光度の変換、希釈した試料のもとの濃度、検量線の式からの濃度も計算できます。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="ラボノート 化学実験の無料計算ツール">
+<link rel="canonical" href="https://qwert1006.github.io/labnote-chem-tools/tools/absorbance.html">
+<meta property="og:url" content="https://qwert1006.github.io/labnote-chem-tools/tools/absorbance.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "吸光度から濃度の計算",
+   "url": "https://qwert1006.github.io/labnote-chem-tools/tools/absorbance.html",
+   "inLanguage": "ja",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Web browser",
+   "browserRequirements": "JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "ラボノート"
+   },
+   "description": "ランベルト・ベールの法則で吸光度から濃度を求め、透過率と吸光度の変換、希釈した試料のもとの濃度、検量線の式からの濃度を計算する無料ツール。"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "吸光度と透過率はどう違いますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "透過率 T は入射した光のうち通り抜けた光の割合で、吸光度 A は A ＝ −log₁₀T で表される値です。濃度に比例するのは吸光度なので、透過率が表示されているときは吸光度に直してから計算します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "透過率 50 % の吸光度はいくつですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "T ＝ 0.50 なので、A ＝ −log₁₀0.50 ＝ 0.301 です。透過率 10 % なら A ＝ 1.000、透過率 100 % なら A ＝ 0 になります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "モル吸光係数 ε の単位は何ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "よく使われるのは L mol⁻¹ cm⁻¹ です。この単位のときは、光路長を cm、濃度を mol/L にそろえると、A ＝ ε・c・l がそのまま使えます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "試料を薄めて測ったときは、どうすればもとの濃度になりますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "吸光度から求まるのは薄めた測定液の濃度です。もとの試料の濃度は、測定液の濃度に希釈倍率（希釈後の体積 ÷ 取った試料の体積）を掛けて求めます。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "トップ",
+     "item": "https://qwert1006.github.io/labnote-chem-tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "吸光度から濃度の計算",
+     "item": "https://qwert1006.github.io/labnote-chem-tools/tools/absorbance.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">ラボノート<small>化学実験の無料計算ツール</small></a>
+  <nav class="site" aria-label="メインメニュー">
+      <a href="../index.html">トップ</a>
+      <a href="../tools/sigfig.html">有効数字</a>
+      <a href="../tools/molarity.html">モル濃度・希釈</a>
+      <a href="../tools/regression.html">簡易検量線</a>
+      <a href="../tools/error-propagation.html">誤差伝播</a>
+      <a href="../tools/outlier.html">外れ値検定</a>
+      <a href="../tools/ph-buffer.html">pH・緩衝液</a>
+      <a href="../tools/absorbance.html" aria-current="page">吸光度・濃度</a>
+      <a href="../about.html">このサイトについて</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+<p class="crumbs"><a href="../index.html">トップ</a> ＞ 吸光度から濃度の計算</p>
+<h1>吸光度から濃度の計算</h1>
+<p class="lead">ランベルト・ベールの法則 A ＝ ε・c・l を使って、吸光度から溶液の濃度を求めます。吸光度と透過率の変換、希釈した試料のもとの濃度、検量線の式からの濃度も計算できます。全角数字や 1.0e4 のような指数表記も入力できます。</p>
+
+<section class="card">
+  <h2 style="margin-top:.2em">① ランベルト・ベールの法則</h2>
+  <p class="formula">A ＝ ε・c・l　　c ＝ A ÷ (ε・l)</p>
+  <div class="radios">
+    <label><input type="radio" name="bl_target" value="c" checked> 濃度 c を求める</label>
+    <label><input type="radio" name="bl_target" value="A"> 吸光度 A を求める</label>
+    <label><input type="radio" name="bl_target" value="eps"> モル吸光係数 ε を求める</label>
+  </div>
+  <div class="row">
+    <div id="bl_a_box"><label for="bl_a">吸光度 A（単位なし）</label><input type="text" id="bl_a" inputmode="decimal" value="0.500"></div>
+    <div id="bl_eps_box"><label for="bl_eps">モル吸光係数 ε [L mol⁻¹ cm⁻¹]</label><input type="text" id="bl_eps" inputmode="decimal" value="1.0e4"></div>
+    <div id="bl_c_box" hidden><label for="bl_c">濃度 c [mol/L]</label><input type="text" id="bl_c" inputmode="decimal" value="5.0e-5"></div>
+    <div><label for="bl_l">光路長 l [cm]</label><input type="text" id="bl_l" inputmode="decimal" value="1.0"></div>
+  </div>
+  <p><button class="btn" id="bl_go" type="button">計算する</button></p>
+  <div id="bl_err" class="msg err" hidden></div>
+  <div id="bl_out" class="result" hidden>
+    <div id="bl_label">濃度 c</div><div class="big" id="bl_res"></div>
+    <dl>
+      <dt id="bl_d1_label">濃度 [mmol/L]</dt><dd id="bl_d1"></dd>
+      <dt id="bl_d2_label">濃度 [µmol/L]</dt><dd id="bl_d2"></dd>
+      <dt>透過率に換算</dt><dd id="bl_t"></dd>
+      <dt>使った式</dt><dd id="bl_formula"></dd>
+    </dl>
+  </div>
+  <div id="bl_warn" class="msg warn" hidden></div>
+  <p class="note">ε は波長と溶媒によって変わる値です。実験書や文献の値、または標準溶液から求めた値を使ってください。通常のセルは光路長 1.0 cm です。</p>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:.2em">② 透過率と吸光度の変換</h2>
+  <p class="formula">A ＝ −log₁₀T ＝ 2 − log₁₀(%T)　　T ＝ 10<sup>−A</sup></p>
+  <div class="radios">
+    <label><input type="radio" name="tr_mode" value="pct2A" checked> 透過率 %T → 吸光度 A</label>
+    <label><input type="radio" name="tr_mode" value="T2A"> 透過率 T（0〜1） → 吸光度 A</label>
+    <label><input type="radio" name="tr_mode" value="A2T"> 吸光度 A → 透過率</label>
+  </div>
+  <div class="row">
+    <div><label for="tr_v" id="tr_v_label">透過率 %T [%]</label><input type="text" id="tr_v" inputmode="decimal" value="50"></div>
+  </div>
+  <p><button class="btn" id="tr_go" type="button">計算する</button></p>
+  <div id="tr_err" class="msg err" hidden></div>
+  <div id="tr_out" class="result" hidden>
+    <div id="tr_label">吸光度 A</div><div class="big" id="tr_res"></div>
+    <dl>
+      <dt>透過率 T</dt><dd id="tr_t"></dd>
+      <dt>透過率 %T</dt><dd id="tr_pct"></dd>
+      <dt>吸光度 A</dt><dd id="tr_a"></dd>
+    </dl>
+  </div>
+  <div id="tr_warn" class="msg warn" hidden></div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:.2em">③ 吸光度と希釈から、もとの試料の濃度</h2>
+  <p class="formula">測定液の濃度 c ＝ A ÷ (ε・l)　　もとの濃度 ＝ c × 希釈倍率</p>
+  <div class="row">
+    <div><label for="dl_a">吸光度 A</label><input type="text" id="dl_a" inputmode="decimal" value="0.420"></div>
+    <div><label for="dl_eps">モル吸光係数 ε [L mol⁻¹ cm⁻¹]</label><input type="text" id="dl_eps" inputmode="decimal" value="6300"></div>
+    <div><label for="dl_l">光路長 l [cm]</label><input type="text" id="dl_l" inputmode="decimal" value="1.0"></div>
+  </div>
+  <div class="radios">
+    <label><input type="radio" name="dl_mode" value="factor" checked> 希釈倍率で入れる</label>
+    <label><input type="radio" name="dl_mode" value="vol"> 試料と希釈後の体積で入れる</label>
+  </div>
+  <div class="row" id="dl_factor_box">
+    <div><label for="dl_factor">希釈倍率（例：10倍希釈なら 10。薄めていなければ 1）</label><input type="text" id="dl_factor" inputmode="decimal" value="10"></div>
+  </div>
+  <div class="row" id="dl_vol_box" hidden>
+    <div><label for="dl_vs">取った試料の体積</label><input type="text" id="dl_vs" inputmode="decimal" value="5"></div>
+    <div><label for="dl_vf">希釈後の体積（単位は試料と同じ）</label><input type="text" id="dl_vf" inputmode="decimal" value="50"></div>
+  </div>
+  <div class="row">
+    <div><label for="dl_mw">モル質量 [g/mol]（任意：質量濃度も出す）</label><input type="text" id="dl_mw" inputmode="decimal" value=""></div>
+  </div>
+  <p><button class="btn" id="dl_go" type="button">計算する</button></p>
+  <div id="dl_err" class="msg err" hidden></div>
+  <div id="dl_out" class="result" hidden>
+    <div>もとの試料の濃度</div><div class="big" id="dl_res"></div>
+    <dl>
+      <dt>測定液の濃度</dt><dd id="dl_meas"></dd>
+      <dt>希釈倍率</dt><dd id="dl_f"></dd>
+      <dt id="dl_mass_label">もとの試料の質量濃度</dt><dd id="dl_mass"></dd>
+    </dl>
+  </div>
+  <div id="dl_warn" class="msg warn" hidden></div>
+  <p class="note">希釈倍率が 10 なら、もとの試料は測定液の 10 倍濃い、という意味です。段階希釈をした場合は、それぞれの倍率を掛け合わせた値を入れてください。</p>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:.2em">④ 検量線の式から濃度を求める</h2>
+  <p class="formula">y ＝ a・c ＋ b　　c ＝ (y − b) ÷ a</p>
+  <div class="row">
+    <div><label for="cl_y">試料の測定値 y（吸光度など）</label><input type="text" id="cl_y" inputmode="decimal" value="0.350"></div>
+    <div><label for="cl_a">検量線の傾き a</label><input type="text" id="cl_a" inputmode="decimal" value="0.800"></div>
+    <div><label for="cl_b">検量線の切片 b（空欄なら 0）</label><input type="text" id="cl_b" inputmode="decimal" value="0.010"></div>
+  </div>
+  <div class="row">
+    <div><label for="cl_factor">希釈倍率（任意、空欄なら 1）</label><input type="text" id="cl_factor" inputmode="decimal" value=""></div>
+  </div>
+  <p><button class="btn" id="cl_go" type="button">計算する</button></p>
+  <div id="cl_err" class="msg err" hidden></div>
+  <div id="cl_out" class="result" hidden>
+    <div>もとの試料の濃度（検量線の濃度と同じ単位）</div><div class="big" id="cl_res"></div>
+    <dl>
+      <dt>測定液の濃度</dt><dd id="cl_meas"></dd>
+      <dt>希釈倍率</dt><dd id="cl_f"></dd>
+    </dl>
+  </div>
+  <div id="cl_warn" class="msg warn" hidden></div>
+  <p class="note">傾きと切片は、<a href="../tools/regression.html">簡易検量線（直線回帰）</a>にデータを貼り付けて求めることもできます。</p>
+</section>
+
+<h2>使い方</h2>
+<ol>
+  <li>①では、求めるもの（濃度 c・吸光度 A・モル吸光係数 ε）を選び、残りの値を入れて「計算する」を押します。</li>
+  <li>②では、分光光度計が透過率で表示するときに、透過率（%T または 0〜1 の T）を吸光度に直します。逆に吸光度から透過率も求められます。</li>
+  <li>③では、吸光度・ε・光路長と希釈の情報を入れると、薄める前のもとの試料の濃度が出ます。モル質量を入れると g/L の質量濃度も出ます。</li>
+  <li>④では、検量線の式 y ＝ a・c ＋ b の傾きと切片、試料の測定値から濃度を逆算します。</li>
+</ol>
+
+<h2>計算式</h2>
+<h3>ランベルト・ベールの法則</h3>
+<p>溶液を通る光の吸収は、光を吸収する物質の濃度 c と、光が通る距離（光路長）l に比例します。これをランベルト・ベールの法則といいます。</p>
+<div class="formula">
+A ＝ ε・c・l<br>
+c ＝ A ÷ (ε・l)　　ε ＝ A ÷ (c・l)
+</div>
+<p>A は吸光度（単位なし）、ε はモル吸光係数 [L mol⁻¹ cm⁻¹]、c は濃度 [mol/L]、l は光路長 [cm] です。単位をそろえれば、この式のまま計算できます。</p>
+
+<h3>吸光度と透過率</h3>
+<p>透過率 T は、入射した光のうち通り抜けた光の割合です。吸光度は透過率の常用対数の符号を逆にした値で、濃度と比例するのは透過率ではなく吸光度です。</p>
+<div class="formula">
+T ＝ I ÷ I₀　　A ＝ −log₁₀T ＝ −log₁₀(%T ÷ 100) ＝ 2 − log₁₀(%T)
+</div>
+
+<h3>希釈した試料</h3>
+<p>吸光度が大きすぎるときなど、試料を薄めて測ることがあります。このとき求まるのは測定した液（薄めた液）の濃度なので、もとの試料の濃度は希釈倍率を掛けて求めます。</p>
+<div class="formula">
+希釈倍率 ＝ 希釈後の体積 ÷ 取った試料の体積<br>
+もとの濃度 ＝ 測定液の濃度 × 希釈倍率
+</div>
+
+<h3>計算例</h3>
+<p>ε ＝ 1.0×10⁴ L mol⁻¹ cm⁻¹、l ＝ 1.0 cm のとき、吸光度 A ＝ 0.500 の溶液の濃度。</p>
+<div class="formula">
+c ＝ 0.500 ÷ (1.0×10⁴ × 1.0) ＝ 5.0×10⁻⁵ mol/L
+</div>
+<p>透過率 50 % の吸光度。</p>
+<div class="formula">
+A ＝ −log₁₀0.50 ＝ 0.301
+</div>
+<p>過マンガン酸カリウム（ε ＝ 2.4×10³ L mol⁻¹ cm⁻¹、l ＝ 1.0 cm）の溶液を 10 倍に薄めて測ったら A ＝ 0.480 だった。もとの濃度は。</p>
+<div class="formula">
+測定液の濃度 ＝ 0.480 ÷ (2.4×10³ × 1.0) ＝ 2.0×10⁻⁴ mol/L<br>
+もとの濃度 ＝ 2.0×10⁻⁴ × 10 ＝ 2.0×10⁻³ mol/L
+</div>
+
+<h2>よくある間違い</h2>
+<ul>
+  <li><strong>透過率をそのまま濃度に使う</strong>：濃度に比例するのは吸光度です。透過率が表示されているときは、②で吸光度に直してから計算します。</li>
+  <li><strong>%T と T を取り違える</strong>：透過率 50 % は T ＝ 0.50 です。%T をそのまま対数に入れると、吸光度が負になってしまいます。</li>
+  <li><strong>希釈倍率を掛け忘れる・割ってしまう</strong>：薄めて測った液の濃度はもとの試料より薄いので、もとの濃度は希釈倍率を掛けて求めます。</li>
+  <li><strong>単位をそろえない</strong>：ε を L mol⁻¹ cm⁻¹ で使うときは、光路長は cm、濃度は mol/L です。光路長が mm で書かれていれば cm に直します。</li>
+  <li><strong>吸光度が大きすぎる・小さすぎる</strong>：吸光度が 2 を超えるような濃い溶液や、0.05 未満の薄い溶液では誤差が大きくなりやすいので、希釈や濃縮を考えます。</li>
+  <li><strong>ブランクの補正忘れ</strong>：吸光度は溶媒やセルの吸収を差し引いた値を使います。分光光度計でブランクを測ってゼロ合わせをしてから測ります。</li>
+  <li><strong>ベールの法則が成り立たない条件</strong>：濃度が高いとき、会合や解離が起きるとき、迷光があるときなどは、吸光度と濃度の直線関係が崩れます。検量線を作って確かめるのが確実です。</li>
+</ul>
+
+<h2>よくある質問</h2>
+<dl class="faq">
+  <dt><strong>吸光度と透過率はどう違いますか？</strong></dt>
+  <dd>透過率 T は入射した光のうち通り抜けた光の割合で、吸光度 A は A ＝ −log₁₀T で表される値です。濃度に比例するのは吸光度なので、透過率が表示されているときは吸光度に直してから計算します。</dd>
+  <dt><strong>透過率 50 % の吸光度はいくつですか？</strong></dt>
+  <dd>T ＝ 0.50 なので、A ＝ −log₁₀0.50 ＝ 0.301 です。透過率 10 % なら A ＝ 1.000、透過率 100 % なら A ＝ 0 になります。</dd>
+  <dt><strong>モル吸光係数 ε の単位は何ですか？</strong></dt>
+  <dd>よく使われるのは L mol⁻¹ cm⁻¹ です。この単位のときは、光路長を cm、濃度を mol/L にそろえると、A ＝ ε・c・l がそのまま使えます。</dd>
+  <dt><strong>試料を薄めて測ったときは、どうすればもとの濃度になりますか？</strong></dt>
+  <dd>吸光度から求まるのは薄めた測定液の濃度です。もとの試料の濃度は、測定液の濃度に希釈倍率（希釈後の体積 ÷ 取った試料の体積）を掛けて求めます。</dd>
+</dl>
+
+<section class="card">
+  <h2 style="margin-top:.2em">関連する無料ツール</h2>
+  <ul>
+    <li><a href="../tools/regression.html">簡易検量線（直線回帰）</a>：標準溶液の濃度と吸光度から検量線を作り、未知試料の濃度を求める</li>
+    <li><a href="../tools/molarity.html">モル濃度・希釈かんたん計算</a>：標準溶液の調製や希釈の計算</li>
+    <li><a href="../tools/sigfig.html">有効数字の丸め・四則演算</a>：計算結果の桁のそろえ方</li>
+    <li><a href="../tools/error-propagation.html">誤差伝播 簡易計算</a>：吸光度や ε の誤差が濃度に与える影響</li>
+  </ul>
+</section>
+
+<section class="card booth">
+  <h2 style="margin-top:.2em">検量線から未知試料の濃度をレポートにまとめたいときは</h2>
+  <p>標準溶液で検量線を作り、未知試料の濃度を不確かさや信頼区間つきで求めたいときは、<a href="https://booth.pm/ja/items/9367184" rel="noopener">検量線レポートツール</a>（980円）が使えます。傾き・切片の標準誤差、95%信頼帯、未知試料の濃度と不確かさ、LOD・LOQ の目安を計算し、レポート用のグラフを PNG で保存できます。まずは<a href="https://booth.pm/ja/items/9377781" rel="noopener">無料体験版</a>も試せます。</p>
+</section>
+
+<section class="card booth" id="booth">
+  <h2 style="margin-top:.2em">レポート作成をもっと楽に：BOOTH の実験ツール</h2>
+  <p>このサイトの無料ツールは、計算の確認やすばやい見積もり向けの簡易版です。レポート用のグラフ・表の作成、不確かさの計算、印刷用シートなどが必要なときは、ブラウザだけで動く BOOTH のツール（作成：ラボノート）もご覧ください。</p>
+  <ul>
+    <li><a href="https://booth.pm/ja/items/9367184" rel="noopener">検量線レポートツール</a>（980円）：回帰の標準誤差・信頼帯、未知試料の濃度と不確かさ、グラフPNG</li>
+    <li><a href="https://booth.pm/ja/items/9367962" rel="noopener">誤差・統計レポートツール</a>（980円）：誤差伝播、Q検定・Grubbs検定、2群の比較など</li>
+    <li><a href="https://booth.pm/ja/items/9390232" rel="noopener">滴定曲線ツール</a>（980円）：微分曲線による当量点の検出、pKa の推定</li>
+    <li><a href="https://booth.pm/ja/items/9401275" rel="noopener">試薬調製・希釈計算ツール</a>（980円）：試薬プリセット、段階希釈、A4 調製シート</li>
+    <li><a href="https://booth.pm/ja/items/9401296" rel="noopener">実験レポート3点セット</a>（1,480円）：検量線＋誤差・統計＋滴定曲線</li>
+    <li>無料体験版：<a href="https://booth.pm/ja/items/9377781" rel="noopener">検量線ツール 体験版</a> ／ <a href="https://booth.pm/ja/items/9377808" rel="noopener">誤差・統計ツール 体験版</a></li>
+  </ul>
+  <p class="note">リンク先は BOOTH（外部サイト）です。価格は 2026年12月時点のものです。</p>
+</section>
+
+
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../index.html">トップ</a><a href="../about.html">このサイトについて</a><a href="../privacy.html">プライバシーポリシー</a><a href="https://yururururururi.booth.pm/" rel="noopener">BOOTHショップ</a>
+  <p>© ラボノート ｜ 計算結果は目安です。授業・実験書の指示を優先してください。</p>
+</div></footer>
+<script src="../assets/calc.js"></script>
+<script>
+(function(){
+  var C = LabCalc;
+  function $(id){ return document.getElementById(id); }
+  function show(el, on){ el.hidden = !on; }
+  function minus(s){ return String(s).replace(/-/g, "−"); }
+  function sci(x){
+    if (!isFinite(x)) return "—";
+    if (x === 0) return "0";
+    var e = Math.floor(Math.log10(Math.abs(x)));
+    var m = x / Math.pow(10, e);
+    if (Math.abs(m) >= 9.9995) { m = m / 10; e += 1; }
+    if (e >= -3 && e < 4) return minus(String(Number(x.toPrecision(4))));
+    var SUP = {"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","-":"⁻"};
+    return minus(String(Number(m.toPrecision(4)))) + "×10" + String(e).split("").map(function(c){ return SUP[c]; }).join("");
+  }
+  function guard(errId, outId, warnId, fn){
+    var err = $(errId); show(err, false); show($(warnId), false);
+    try { fn(); } catch(e){ err.textContent = e.message; show(err, true); show($(outId), false); }
+  }
+  function warn(id, list){ if (list && list.length) { $(id).textContent = list.join(" "); show($(id), true); } }
+  function checked(name){ return document.querySelector('input[name="' + name + '"]:checked').value; }
+  function tline(T, pct){ return "T ＝ " + sci(T) + "（" + sci(pct) + " %）"; }
+
+  function syncBL(){
+    var t = checked("bl_target");
+    show($("bl_a_box"), t !== "A");
+    show($("bl_eps_box"), t !== "eps");
+    show($("bl_c_box"), t !== "c");
+  }
+  function runBL(){ guard("bl_err", "bl_out", "bl_warn", function(){
+    var t = checked("bl_target");
+    var r = C.beerLambert(t, $("bl_a").value, $("bl_eps").value, $("bl_c").value, $("bl_l").value);
+    if (t === "c") {
+      $("bl_label").textContent = "濃度 c";
+      $("bl_res").textContent = sci(r.c) + " mol/L";
+      $("bl_d1_label").textContent = "濃度 [mmol/L]"; $("bl_d1").textContent = sci(r.c * 1000);
+      $("bl_d2_label").textContent = "濃度 [µmol/L]"; $("bl_d2").textContent = sci(r.c * 1e6);
+      $("bl_formula").textContent = "c ＝ A ÷ (ε・l) ＝ " + sci(r.A) + " ÷ (" + sci(r.eps) + " × " + sci(r.l) + ")";
+    } else if (t === "A") {
+      $("bl_label").textContent = "吸光度 A";
+      $("bl_res").textContent = sci(r.A);
+      $("bl_d1_label").textContent = "濃度 c"; $("bl_d1").textContent = sci(r.c) + " mol/L";
+      $("bl_d2_label").textContent = "モル吸光係数 ε"; $("bl_d2").textContent = sci(r.eps) + " L mol⁻¹ cm⁻¹";
+      $("bl_formula").textContent = "A ＝ ε・c・l ＝ " + sci(r.eps) + " × " + sci(r.c) + " × " + sci(r.l);
+    } else {
+      $("bl_label").textContent = "モル吸光係数 ε";
+      $("bl_res").textContent = sci(r.eps) + " L mol⁻¹ cm⁻¹";
+      $("bl_d1_label").textContent = "吸光度 A"; $("bl_d1").textContent = sci(r.A);
+      $("bl_d2_label").textContent = "濃度 c"; $("bl_d2").textContent = sci(r.c) + " mol/L";
+      $("bl_formula").textContent = "ε ＝ A ÷ (c・l) ＝ " + sci(r.A) + " ÷ (" + sci(r.c) + " × " + sci(r.l) + ")";
+    }
+    $("bl_t").textContent = tline(r.T, r.Tpct);
+    warn("bl_warn", r.warn);
+    show($("bl_out"), true);
+  }); }
+
+  function syncTR(){
+    var m = checked("tr_mode");
+    $("tr_v_label").textContent = m === "pct2A" ? "透過率 %T [%]" : m === "T2A" ? "透過率 T（0〜1）" : "吸光度 A";
+  }
+  function runTR(){ guard("tr_err", "tr_out", "tr_warn", function(){
+    var m = checked("tr_mode");
+    var r = C.transmittanceAbsorbance(m, $("tr_v").value);
+    if (m === "A2T") { $("tr_label").textContent = "透過率 %T"; $("tr_res").textContent = sci(r.Tpct) + " %"; }
+    else { $("tr_label").textContent = "吸光度 A"; $("tr_res").textContent = sci(r.A); }
+    $("tr_t").textContent = sci(r.T);
+    $("tr_pct").textContent = sci(r.Tpct) + " %";
+    $("tr_a").textContent = sci(r.A);
+    warn("tr_warn", r.warn);
+    show($("tr_out"), true);
+  }); }
+
+  function syncDL(){
+    var m = checked("dl_mode");
+    show($("dl_factor_box"), m === "factor");
+    show($("dl_vol_box"), m === "vol");
+  }
+  function runDL(){ guard("dl_err", "dl_out", "dl_warn", function(){
+    var vol = checked("dl_mode") === "vol";
+    var f = vol ? "" : ($("dl_factor").value.trim() === "" ? "1" : $("dl_factor").value);
+    var r = C.absorbanceToConc($("dl_a").value, $("dl_eps").value, $("dl_l").value, f, vol ? $("dl_vs").value : "", vol ? $("dl_vf").value : "", $("dl_mw").value);
+    $("dl_res").textContent = sci(r.cOrig) + " mol/L";
+    $("dl_meas").textContent = sci(r.cMeas) + " mol/L";
+    $("dl_f").textContent = sci(r.factor) + " 倍" + (vol ? "（" + sci(r.factor) + " ＝ 希釈後の体積 ÷ 試料の体積）" : "");
+    var hasM = r.massConc !== undefined;
+    show($("dl_mass_label"), hasM); show($("dl_mass"), hasM);
+    if (hasM) $("dl_mass").textContent = sci(r.massConc) + " g/L（" + sci(r.massConc * 1000) + " mg/L）";
+    warn("dl_warn", r.warn);
+    show($("dl_out"), true);
+  }); }
+
+  function runCL(){ guard("cl_err", "cl_out", "cl_warn", function(){
+    var r = C.calibConc($("cl_y").value, $("cl_a").value, $("cl_b").value, $("cl_factor").value);
+    $("cl_res").textContent = sci(r.cOrig);
+    $("cl_meas").textContent = sci(r.cMeas);
+    $("cl_f").textContent = sci(r.factor) + " 倍";
+    warn("cl_warn", r.warn);
+    show($("cl_out"), true);
+  }); }
+
+  $("bl_go").addEventListener("click", runBL);
+  $("tr_go").addEventListener("click", runTR);
+  $("dl_go").addEventListener("click", runDL);
+  $("cl_go").addEventListener("click", runCL);
+  document.querySelectorAll('input[name="bl_target"]').forEach(function(el){ el.addEventListener("change", function(){ syncBL(); show($("bl_out"), false); show($("bl_warn"), false); show($("bl_err"), false); }); });
+  document.querySelectorAll('input[name="tr_mode"]').forEach(function(el){ el.addEventListener("change", function(){ syncTR(); show($("tr_out"), false); show($("tr_warn"), false); show($("tr_err"), false); }); });
+  document.querySelectorAll('input[name="dl_mode"]').forEach(function(el){ el.addEventListener("change", function(){ syncDL(); show($("dl_out"), false); show($("dl_warn"), false); show($("dl_err"), false); }); });
+  [[runBL, ["bl_a","bl_eps","bl_c","bl_l"]],[runTR, ["tr_v"]],[runDL, ["dl_a","dl_eps","dl_l","dl_factor","dl_vs","dl_vf","dl_mw"]],[runCL, ["cl_y","cl_a","cl_b","cl_factor"]]].forEach(function(g){
+    g[1].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if (e.key === "Enter") g[0](); }); });
+  });
+  syncBL(); syncTR(); syncDL(); runBL(); runTR(); runDL(); runCL();
+})();
+</script>
+</body>
+</html>
