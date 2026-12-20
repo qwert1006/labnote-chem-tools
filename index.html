@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ラボノート 化学実験の無料計算ツール｜有効数字・モル濃度・希釈・検量線・誤差伝播・外れ値検定・pH・緩衝液</title>
-<meta name="description" content="大学の化学実験レポートに役立つ無料の計算ツール集。有効数字の丸め、モル濃度・希釈の計算、簡易的な検量線（直線回帰）、誤差伝播、外れ値の検定（Q検定・Grubbs検定）、pH・緩衝液の計算をブラウザだけで計算できます。">
+<title>ラボノート 化学実験の無料計算ツール｜有効数字・モル濃度・希釈・検量線・誤差伝播・外れ値検定・pH・緩衝液・吸光度と濃度</title>
+<meta name="description" content="大学の化学実験レポートに役立つ無料の計算ツール集。有効数字の丸め、モル濃度・希釈の計算、簡易的な検量線（直線回帰）、誤差伝播、外れ値の検定（Q検定・Grubbs検定）、pH・緩衝液の計算、吸光度から濃度の計算をブラウザだけで計算できます。">
 <meta name="author" content="ラボノート">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ラボノート 化学実験の無料計算ツール｜有効数字・モル濃度・希釈・検量線・誤差伝播・外れ値検定">
-<meta property="og:description" content="大学の化学実験レポートに役立つ無料の計算ツール集。有効数字の丸め、モル濃度・希釈の計算、簡易的な検量線（直線回帰）、誤差伝播、外れ値の検定（Q検定・Grubbs検定）、pH・緩衝液の計算をブラウザだけで計算できます。">
+<meta property="og:title" content="ラボノート 化学実験の無料計算ツール｜有効数字・モル濃度・希釈・検量線・誤差伝播・外れ値検定・pH・緩衝液・吸光度と濃度">
+<meta property="og:description" content="大学の化学実験レポートに役立つ無料の計算ツール集。有効数字の丸め、モル濃度・希釈の計算、簡易的な検量線（直線回帰）、誤差伝播、外れ値の検定（Q検定・Grubbs検定）、pH・緩衝液の計算、吸光度から濃度の計算をブラウザだけで計算できます。">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="ラボノート 化学実験の無料計算ツール">
 <link rel="canonical" href="https://qwert1006.github.io/labnote-chem-tools/">
@@ -70,6 +70,12 @@
      "position": 6,
      "name": "pH・緩衝液の計算",
      "url": "https://qwert1006.github.io/labnote-chem-tools/tools/ph-buffer.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "name": "吸光度から濃度の計算",
+     "url": "https://qwert1006.github.io/labnote-chem-tools/tools/absorbance.html"
     }
    ]
   }
@@ -88,6 +94,7 @@
       <a href="tools/error-propagation.html">誤差伝播</a>
       <a href="tools/outlier.html">外れ値検定</a>
       <a href="tools/ph-buffer.html">pH・緩衝液</a>
+      <a href="tools/absorbance.html">吸光度・濃度</a>
       <a href="about.html">このサイトについて</a>
   </nav>
 </div></header>
@@ -104,6 +111,7 @@
   <div class="card"><h3><a href="tools/error-propagation.html">誤差伝播 簡易計算</a></h3><p>測定値の不確かさが、和・差、積・商、べき乗の計算結果にどれだけ伝わるかを計算します。絶対不確かさと相対不確かさを表示します。</p><p><span class="tag">無料</span> <a class="btn small" href="tools/error-propagation.html">使ってみる</a></p></div>
   <div class="card"><h3><a href="tools/outlier.html">外れ値検定（Q検定・Grubbs検定）</a></h3><p>繰り返し測定のデータに外れ値があるかを、Dixon の Q 検定（3〜10個）と Grubbs 検定（3〜20個）で判定します。臨界値の表も載せています。</p><p><span class="tag">無料</span> <a class="btn small" href="tools/outlier.html">使ってみる</a></p></div>
   <div class="card"><h3><a href="tools/ph-buffer.html">pH・緩衝液の計算</a></h3><p>強酸・強塩基の pH、弱酸の pH（pKa と濃度から）、Henderson-Hasselbalch 式による緩衝液の pH と、目標の pH にするための混合比を計算します。</p><p><span class="tag">無料</span> <a class="btn small" href="tools/ph-buffer.html">使ってみる</a></p></div>
+  <div class="card"><h3><a href="tools/absorbance.html">吸光度から濃度の計算</a></h3><p>ランベルト・ベールの法則 A＝ε・c・l で、吸光度から溶液の濃度を求めます。透過率と吸光度の変換、希釈した試料のもとの濃度、検量線の式からの濃度も計算できます。</p><p><span class="tag">無料</span> <a class="btn small" href="tools/absorbance.html">使ってみる</a></p></div>
 </div>
 <p class="note">今後も、解説やツールを少しずつ追加していく予定です。</p>
 
